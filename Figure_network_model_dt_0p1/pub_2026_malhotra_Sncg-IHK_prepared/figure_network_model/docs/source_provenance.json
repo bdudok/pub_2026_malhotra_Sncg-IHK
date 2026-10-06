@@ -1,0 +1,24 @@
+{
+  "source_notebooks": [
+    {
+      "filename": "Inhibitory Cascade Model_PYR_PV_CCK-Simpler_Model.ipynb",
+      "mode": "Control",
+      "sha256": "b93339be3444cddecd51bce37aed2a5e39b4cf20dfa7dd759eec436ae6d73725",
+      "cell_index_zero_based": 3,
+      "cell_sha256": "3a0c00d9852b1368f07df368b49a08c1e470619486b87be4f969885897d261da"
+    },
+    {
+      "filename": "Inhibitory Cascade Model_PYR_PV_CCK_-Simpler_Model-SeizureMode.ipynb",
+      "mode": "Seizure",
+      "sha256": "bb6de0bc6cdfc683b5a33c387c61537be715301c2c9ab4dd4a1cdeef7d6b568e",
+      "cell_index_zero_based": 3,
+      "cell_sha256": "c74ebcec4340a558400d8743eedfc07071c5a2837fdbdbcac7f7027d57dc1403"
+    }
+  ],
+  "scope": "First mean-PYR weight sweep only, panels D\u2013I. Other exploratory plots excluded.",
+  "recorded_inputs": "CCK stimulation i_cck=5; Control i_pyr=0.5; Seizure i_pyr=4; unstimulated PV i_pv=-0.3.",
+  "baseline_assumption": "NO Stim i_cck=-0.1 inferred from source comments; original figure settings should be confirmed.",
+  "missing_inputs": "Original stimulated PV inputs for panels F and I not recovered. Configuration intentionally null.",
+  "original_random_seed": "Not recorded; new reproducible seed is explicitly documented.",
+  "repository_access": "GitHub clone returned 403; remote contents were not inspected or modified."
+}
