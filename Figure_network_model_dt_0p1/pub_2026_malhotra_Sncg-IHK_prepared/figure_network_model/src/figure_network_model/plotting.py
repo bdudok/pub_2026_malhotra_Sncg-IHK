@@ -17,13 +17,13 @@ def export_panel(panel, settings, activity, x, y, directory):
     plt.rcParams.update({'font.family': 'DejaVu Sans'})
     directory = Path(directory)
     mode, condition = settings['mode'], settings['condition']
-    low, high = (5.5, 7.2) if mode == 'Control' else (10, 25)
+    low, high = (5.5, 7.2) if mode == 'Control' else (10, 24)
     fig, ax = plt.subplots(figsize=(6, 5.2), layout='constrained')
     mesh = ax.pcolormesh(np.abs(x), np.abs(y), activity.T, cmap='viridis', vmin=low, vmax=high, shading='auto')
-    ax.set_title(f'{panel}  {mode} — {condition}\ndt = 0.1')
+    ax.set_title(f'{panel}  {mode} — {condition}')
     _axes_labels(ax)
     colorbar = fig.colorbar(mesh, ax=ax, label='Mean PYR activity')
-    colorbar.set_ticks([5.5, 6, 6.5, 7, 7.2] if mode == 'Control' else [10, 15, 20, 25])
+    colorbar.set_ticks([5.5, 6, 6.5, 7, 7.2] if mode == 'Control' else [10, 15, 20, 24])
     for suffix in ('png', 'svg'):
         fig.savefig(directory / f'panel_{panel}_heatmap.{suffix}', dpi=140)
     plt.close(fig)

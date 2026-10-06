@@ -1,0 +1,1 @@
+These are recovered original Figure F/I exports, copied unchanged from the ImposedTheta source folder. The original stimulated PV inputs and numeric maps are unavailable; these files are references, not newly simulated results. Original colourbars and layout are preserved.

@@ -26,7 +26,7 @@ To include all six panels, enter confirmed F/I `i_pv` values in `configs/figure_
 
 ## Outputs
 
-Each panel produces one PNG, one SVG and an NPZ containing the mean-PYR map, connection weights, sample times, seed and dt. `manifest.json` records the full configuration. Colour limits are 5.5–7.2 for Control and 10–25 for Seizure; numerical data retain values outside those colour limits. The y-axis spans 0–0.12 and each plot has one colourbar.
+Each panel produces one PNG, one SVG and an NPZ containing the mean-PYR map, connection weights, sample times, seed and dt. `manifest.json` records the full configuration. Colour limits are 5.5–7.2 for Control and 10–24 for Seizure; numerical data retain values outside those colour limits. The y-axis spans 0–0.12 and each plot has one colourbar.
 
 The original random seed was not recorded. A documented seed makes these runs reproducible, but exact historical noise cannot be replayed. The NO Stim CCK baseline is inferred and should be confirmed against the Figure source.
 
@@ -39,3 +39,7 @@ The original random seed was not recorded. A documented seed makes these runs re
 - [Protocol](docs/protocol.md), [source provenance](docs/source_provenance.json), [validation](docs/validation.md).
 
 Retain the repository's existing license when integrating this package.
+
+## Recovered original PV stimulation plots
+
+`reference_figures/Control_PVStim_Network.svg` and `reference_figures/Seizure_PVStim_Network.svg` are recovered original exports for F/I. They are provided unchanged as references; their underlying numeric maps and original stimulation inputs were not recovered. The notebook displays these originals alongside the four reproducible panels.
