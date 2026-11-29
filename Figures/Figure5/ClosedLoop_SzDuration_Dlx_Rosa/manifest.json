@@ -1,0 +1,131 @@
+{
+  "identifier": "ClosedLoop_SzDuration_Dlx_Rosa",
+  "title": "Closed-loop opto stimulation, seizure duration: Pan-IN stimulation, control (Dlx-Cre, FLEX-ChR, FLEX-Cas9-Rosa)",
+  "description": "Duration of seizures after the trigger with Light ON vs OFF, all triggers on seizures",
+  "created": "2026-11-28T13:08:37",
+  "script": {
+    "file": "20261116_1_ClosedLoop_SzDuration_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1_ClosedLoop_SzDuration_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [],
+  "processing_steps": [
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+  ],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": null,
+  "cache": {},
+  "n_sessions": 7,
+  "n_animals": null,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "Light ON vs OFF, duration after trigger",
+      "test": "mixed model on log duration, Light fixed, mouse random",
+      "statistic": "F",
+      "value": 26.28609080371403,
+      "df": "1, 4933",
+      "n": "2463 OFF, 2472 ON seizures, 3 mice",
+      "p": 3.056546023641242e-07
+    }
+  ],
+  "params": {
+    "trigger_table": "TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx",
+    "virus": "Control",
+    "excluded_animals": [],
+    "motion_baseline_max": 2,
+    "hist_bin": 5,
+    "hist_max": 60
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [],
+  "inputs": [
+    {
+      "name": "trigger_table",
+      "files": [
+        "trigger_table.feather"
+      ],
+      "description": "Trigger table of the cohort",
+      "source": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis\\TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx",
+      "rows": 33758,
+      "columns": [
+        "Unnamed: 0",
+        "Animal",
+        "Sex(m/f)",
+        "Virus(CHR/Control)",
+        "Site(bilat/left/right/control)",
+        "Prefix",
+        "Session",
+        "Channel",
+        "Trig.Time",
+        "Trig.Sample",
+        "Trig.AbsTime",
+        "Trig.ISOTime",
+        "Trig.ON",
+        "Trig.IsSeizure",
+        "Sz.Burden.AUC",
+        "Sz.Dur(s)",
+        "Sz.HF.AUC",
+        "Sz.LF.AUC",
+        "Spk.Count.Ictal",
+        "Spk.Count.IIS",
+        "Motion.AUC",
+        "Motion.Baseline",
+        "HF.Baseline",
+        "LF.Baseline"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "name": "triggered_duration",
+      "files": [
+        "triggered_duration.png",
+        "triggered_duration.svg"
+      ],
+      "description": "Duration of seizures after the trigger, 3 mice"
+    }
+  ],
+  "data": [
+    {
+      "name": "triggered_seizures",
+      "files": [
+        "triggered_seizures.feather"
+      ],
+      "description": "Triggers on seizures after the filters; Dur: seizure duration after the trigger (s)",
+      "rows": 4935,
+      "columns": [
+        "Animal",
+        "Sex(m/f)",
+        "Session",
+        "Channel",
+        "Trig.Time",
+        "Light",
+        "Dur"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

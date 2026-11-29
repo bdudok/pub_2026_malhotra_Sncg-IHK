@@ -1,0 +1,29 @@
+Sncg-IHK_308_572 (dual): 16 seizures, cells: 4 Sncg, 1850 Other
+Sncg-IHK_308_621 (dual): 2 seizures, cells: 2 Sncg, 2133 Other
+Sncg-IHK_308_622 (dual): 8 seizures, cells: 2 Sncg, 2556 Other
+sncg_466_733 (dual): 9 seizures, cells: 2 Sncg, 1000 Other
+sncg_466_734 (dual): 4 seizures, cells: 3 Sncg, 1020 Other
+sncg_466_741 (dual): 8 seizures, cells: 1 Sncg, 1222 Other
+sncg_466_750 (dual): 2 seizures, cells: 3 Sncg, 858 Other
+sncg_466_751 (dual): 8 seizures, cells: 1 Sncg, 871 Other
+sncg_466_761 (dual): 6 seizures, cells: 1 Sncg, 1075 Other
+sncg_466_980 (dual): 1 seizures, cells: 2 Sncg, 880 Other
+sncg_466_981 (dual): 23 seizures, cells: 1 Sncg, 762 Other
+sncg_466_990 (dual): 8 seizures, cells: 1 Sncg, 330 Other
+sncg_472_590 (dual): 3 seizures, cells: 1 Sncg, 1148 Other
+sncg_472_591 (dual): 4 seizures, cells: 1 Sncg, 941 Other
+sncg_472_621 (dual): 2 seizures, cells: 2 Sncg, 1053 Other
+sncg_472_771 (dual): 1 seizures, cells: 2 Sncg, 1319 Other
+sncg_472_781 (dual): 3 seizures, cells: 2 Sncg, 1570 Other
+Sncg-IHK_347_401 (pv): 11 seizures, cells: 1 Sncg, 11 PV
+Sncg-IHK_347_462 (pv): 4 seizures, cells: 2 Sncg, 17 PV
+Sncg-IHK_354_390 (pv): 10 seizures, cells: 1 Sncg, 1 PV
+Sncg-IHK_354_391 (pv): 7 seizures, cells: 1 Sncg, 2 PV
+Sncg-IHK_354_393 (pv): 15 seizures, cells: 1 Sncg, 6 PV
+Sncg-IHK_355_391 (pv): 6 seizures, cells: 1 Sncg, 10 PV
+
+23 sessions, 161 seizures
+Sncg: 23 sessions, 161 seizures
+Other: 17 sessions, 108 seizures
+PV: 6 sessions, 53 seizures
+SpikeRate: 23 sessions, 161 seizures

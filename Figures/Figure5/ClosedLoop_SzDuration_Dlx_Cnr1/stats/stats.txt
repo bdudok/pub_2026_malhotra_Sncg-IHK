@@ -1,0 +1,5 @@
+Pan-IN stimulation, pan-IN CB1R KO (Dlx-Cre, FLEX-ChR, FLEX-Cas9-Cnr1)
+TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx, Virus(CHR/Control) = CHR, excluded animals: none
+duration after trigger: -35.4% duration with Light ON, F(1, 11007) = 6.60, p = 0.01023; n = 5621 OFF, 5388 ON seizures, 4 mice; random slope: True; converged: True
+  Light OFF: median 14.7 s, mean 24.7 s
+  Light ON: median 8.5 s, mean 21.0 s

@@ -1,0 +1,17 @@
+cb1ko_ihc_analysis.xlsx
+Flp-Rosa26: n=12 sections, 3 animals: ['SM238', 'SM239', 'SM240']
+Median Ratio = 1.631806007728804
+Mean +- SD Ratio = 1.595047259288452 +- 0.24456163131668146
+Animal means: {'SM238': 1.576, 'SM239': 1.502, 'SM240': 1.707}
+Flp-Cnr1: n=16 sections, 4 animals: ['SM212', 'SM213', 'SM214', 'SM227']
+Median Ratio = 1.2666201309994447
+Mean +- SD Ratio = 1.2851471026150383 +- 0.1355956780908434
+Animal means: {'SM212': 1.414, 'SM213': 1.232, 'SM214': 1.259, 'SM227': 1.236}
+Cre-Cnr1: n=12 sections, 3 animals: ['SM220', 'SM221', 'SM222']
+Median Ratio = 1.2470382491940801
+Mean +- SD Ratio = 1.239465755565769 +- 0.11642289772442026
+Animal means: {'SM220': 1.154, 'SM221': 1.268, 'SM222': 1.296}
+ Ratio: Flp-Cnr1 vs Flp-Rosa26 (LMM) **; adjusted p=0.002534, unadjusted p=0.001268, likelihood ratio: 10.388487674625772
+ Ratio: Cre-Cnr1 vs Flp-Rosa26 (LMM) **; adjusted p=0.002196, unadjusted p=0.001099, likelihood ratio: 10.653550998364764
+ LogRatio: Flp-Cnr1 vs Flp-Rosa26 (LMM) **; adjusted p=0.003457, unadjusted p=0.001730, likelihood ratio: 9.816173088560205
+ LogRatio: Cre-Cnr1 vs Flp-Rosa26 (LMM) **; adjusted p=0.002544, unadjusted p=0.001273, likelihood ratio: 10.381371895800761

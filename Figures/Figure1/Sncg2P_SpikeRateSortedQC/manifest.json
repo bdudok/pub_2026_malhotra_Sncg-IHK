@@ -1,0 +1,404 @@
+{
+  "identifier": "Sncg2P_SpikeRateSortedQC",
+  "title": "Activity by cell type in 1 s bins sorted by LFP spike rate, screened CCK cells (from NWB files)",
+  "description": "Normalized DF/F of CCK/CB1 BCs, PCs and PV INs and the LFP spike rate in 25 bins of 1 s windows sorted by spike rate, excluding running; CCK cells of the cell screen",
+  "created": "2026-11-30T16:04:17",
+  "script": {
+    "file": "20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py",
+    "repo": "2p_code",
+    "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "cb736d02d4b824a51467026c935cd1a951fede7d",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+    "version": 3,
+    "fingerprint": "854fdaae37f0a090749c55285df3fd3b0e57e63f466dd81bf616a573e563bf90"
+  },
+  "cache": {
+    "binned": {
+      "computed": "2026-11-30T16:04:15",
+      "dict": true,
+      "items": {
+        "binned": "binned.feather",
+        "sessions": "sessions.feather"
+      },
+      "descriptions": {
+        "binned": "Value of each trace in each spike rate bin, per session (normalized 0..1)",
+        "sessions": "Sessions: cells per cell type, frames used (not running)"
+      },
+      "script": {
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false
+      },
+      "library": {
+        "repo": "LNCM-lib",
+        "commit": "cb736d02d4b824a51467026c935cd1a951fede7d",
+        "dirty": false,
+        "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+      }
+    }
+  },
+  "n_sessions": 23,
+  "n_animals": 6,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [],
+  "params": {
+    "lfp_ch": 1,
+    "fps": 15.6,
+    "edge": 100,
+    "rate_framesize": 64,
+    "window": 15,
+    "after_movement": 156,
+    "n_bins": 25,
+    "alt_tag": "QC"
+  },
+  "nwb_path": "D:\\Shares\\Data\\Publication_DataSharing\\2024-Sncg-IHK\\Calcium imaging",
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "R",
+      "lfp_ch": 1
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "spike_rate_sorted",
+      "files": [
+        "spike_rate_sorted.png",
+        "spike_rate_sorted.svg"
+      ],
+      "description": "Mean and SEM over sessions; 1 s windows sorted by LFP spike rate in 25 bins, running excluded"
+    }
+  ],
+  "data": [
+    {
+      "name": "binned",
+      "files": [
+        "binned.feather"
+      ],
+      "description": "Value of each trace in each spike rate bin, per session (normalized 0..1)",
+      "rows": 1725,
+      "columns": [
+        "Prefix",
+        "Cohort",
+        "Animal",
+        "Trace",
+        "Bin",
+        "Value"
+      ]
+    },
+    {
+      "name": "sessions",
+      "files": [
+        "sessions.feather"
+      ],
+      "description": "Sessions: cells per cell type, frames used (not running)",
+      "rows": 23,
+      "columns": [
+        "Prefix",
+        "Cohort",
+        "Animal",
+        "n_Sncg",
+        "n_Other",
+        "HasTreadmill",
+        "UsedFrames",
+        "Frames",
+        "n_PV"
+      ]
+    },
+    {
+      "name": "summary",
+      "files": [
+        "summary.feather"
+      ],
+      "description": "Mean and SEM over sessions per bin",
+      "rows": 100,
+      "columns": [
+        "Trace",
+        "Bin",
+        "Mean",
+        "SEM",
+        "n"
+      ]
+    },
+    {
+      "name": "session_r",
+      "files": [
+        "session_r.feather"
+      ],
+      "description": "Spearman r of each cell type vs spike rate (25 bins), per session",
+      "rows": 46,
+      "columns": [
+        "Prefix",
+        "Animal",
+        "Trace",
+        "SpearmanR",
+        "FisherZ"
+      ]
+    },
+    {
+      "name": "mouse_r",
+      "files": [
+        "mouse_r.feather"
+      ],
+      "description": "Fisher z of the Spearman r averaged per mouse, and the r it corresponds to",
+      "rows": 12,
+      "columns": [
+        "Trace",
+        "Animal",
+        "FisherZ",
+        "SpearmanR"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

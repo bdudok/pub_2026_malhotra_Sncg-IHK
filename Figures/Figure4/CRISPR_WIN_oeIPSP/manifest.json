@@ -1,0 +1,550 @@
+{
+  "identifier": "CRISPR_WIN_oeIPSP",
+  "title": "WIN effect on the evoked IPSP in Rosa26 and Cnr1 CRISPR mice",
+  "description": "Optogenetically evoked IPSP in vehicle and drug sessions. Response: mean DF/F 25-75 ms after the pulse minus the baseline, per session (mean of the cell averages)",
+  "created": "2026-11-28T13:19:15",
+  "script": {
+    "file": "20261115_7b_CRISPR_WIN_oeIPSP_result_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.CRISPR_IPSP/20261115_7b_CRISPR_WIN_oeIPSP_result_pub.py"
+  },
+  "plot_script": {
+    "file": "20261115_7b_CRISPR_WIN_oeIPSP_result_plot.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.CRISPR_IPSP/20261115_7b_CRISPR_WIN_oeIPSP_result_plot.py"
+  },
+  "plotted": "2026-11-28T13:19:20",
+  "steps": [],
+  "processing_steps": [
+    "20261001_1_CRISPR_WIN_ConstructDataset.py",
+    "20261001_2a_CRISPR_WIN_GeviReg.py",
+    "20261010_2_CRISPR_WIN_DilPullProc2.py",
+    "20261010_3_CRISPR_WIN_pull-Vm2.py",
+    "20261013_4_CRISPR_WIN_cellScreen2-IPSP.py",
+    "20261013_5_CRISPR_WIN-cellScreen-labelDS2.py"
+  ],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\CRISPR-IPSP\\_WIN_effect",
+    "version": 13,
+    "fingerprint": "31d161950cef4b8f171bde4f1a93b7329ee66645b4412f107f9702455c2f05b1"
+  },
+  "cache": {},
+  "n_sessions": 62,
+  "n_animals": 6,
+  "mice_error": null,
+  "upload_sessions": true,
+  "tests": [
+    {
+      "comparison": "Rosa26: WIN vs vehicle, Response",
+      "test": "paired t-test, two-sided",
+      "statistic": "t",
+      "value": 6.796469085963649,
+      "df": 15,
+      "n": "16 session pairs, 3 animals",
+      "p": 6.028750180290901e-06
+    },
+    {
+      "comparison": "Rosa26: WIN vs vehicle, Response",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 35.75770351995453,
+      "df": 1,
+      "n": "32 sessions, 3 animals",
+      "p": 2.234466746512094e-09
+    },
+    {
+      "comparison": "Cnr1: WIN vs vehicle, Response",
+      "test": "paired t-test, two-sided",
+      "statistic": "t",
+      "value": 11.918984065500938,
+      "df": 14,
+      "n": "15 session pairs, 3 animals",
+      "p": 1.020256612254898e-08
+    },
+    {
+      "comparison": "Cnr1: WIN vs vehicle, Response",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 38.88599232477574,
+      "df": 1,
+      "n": "30 sessions, 3 animals",
+      "p": 4.492930426007617e-10
+    },
+    {
+      "comparison": "Cnr1 vs Rosa26, % reduction by WIN",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 11.064619543677054,
+      "df": 1,
+      "n": "31 session pairs, 6 animals",
+      "p": 0.0008799064256287057
+    },
+    {
+      "comparison": "WIN x CRISPR interaction, Response",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 0.44907701142284395,
+      "df": 1,
+      "n": "62 sessions, 6 animals",
+      "p": 0.502773593090307
+    },
+    {
+      "comparison": "Cnr1 vs Rosa26, veh sessions, Response",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 2.0839735720544184,
+      "df": 1,
+      "n": "31 sessions, 6 animals",
+      "p": 0.14885224514397025
+    },
+    {
+      "comparison": "Cnr1 vs Rosa26, drug sessions, Response",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 9.343157672410513,
+      "df": 1,
+      "n": "31 sessions, 6 animals",
+      "p": 0.0022381954202224056
+    }
+  ],
+  "params": {
+    "psth": "IPSP-CRISPR-Sncg-WIN-3-pub",
+    "tab_name": "Win55,212-2",
+    "cells_tag": "CellsGReg",
+    "opsin": "Sncg",
+    "drug_label": "Sncg-WIN-3",
+    "drug_name": "WIN",
+    "feature": "Response",
+    "param_key": "rel",
+    "pull_tag": "OptoPulse",
+    "fps": 288.8,
+    "window_w": 288,
+    "baseline": [
+      -1,
+      -0.1
+    ],
+    "resp": [
+      0.025,
+      0.075
+    ],
+    "plot_range": [
+      -0.25,
+      0.5
+    ],
+    "stypes": [
+      "veh",
+      "drug"
+    ],
+    "crisprs": [
+      "Rosa26",
+      "Cnr1"
+    ]
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "Snncg243_2026-09-22_opto_vehicle_015",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg243_2026-09-23_opto_Win_224",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Snncg243_2026-09-22_opto_vehicle_016",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg243_2026-09-23_opto_Win_225",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Snncg243_2026-09-22_opto_vehicle_017",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg243_2026-09-23_opto_Win_226",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Snncg243_2026-09-22_opto_vehicle_018",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg243_2026-09-23_opto_Win_228",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Snncg243_2026-09-22_opto_vehicle_019",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg243_2026-09-23_opto_Win_230",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_058",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_078",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_059",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_079",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_060",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_080",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_061",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_081",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_062",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_082",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-09-30_CRISPR_opto_vehicle_063",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg246_2026-10-01_CRISPR_opto_win_083",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-10-01_CRISPR_opto_vehicle_084",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-09-30_CRISPR_opto_win_064",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-10-01_CRISPR_opto_vehicle_085",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-09-30_CRISPR_opto_win_065",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-10-01_CRISPR_opto_vehicle_087",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-09-30_CRISPR_opto_win_067",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-10-01_CRISPR_opto_vehicle_088",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-09-30_CRISPR_opto_win_069",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-10-01_CRISPR_opto_vehicle_089",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg248_2026-09-30_CRISPR_opto_win_070",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-08_CRISPR_opto_vehicle_116",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-07_CRISPR_opto_WIN_108",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-08_CRISPR_opto_vehicle_117",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-07_CRISPR_opto_WIN_109",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-08_CRISPR_opto_vehicle_118",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-07_CRISPR_opto_WIN_110",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-08_CRISPR_opto_vehicle_119",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-07_CRISPR_opto_WIN_111",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-08_CRISPR_opto_vehicle_120",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg251_2026-10-07_CRISPR_opto_WIN_112",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-13_CRISPR_opto_vehicle_lfp_149",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-12_CRISPR_opto_WIN_lfp_141",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-13_CRISPR_opto_vehicle_lfp_150",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-12_CRISPR_opto_WIN_lfp_143",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-13_CRISPR_opto_vehicle_lfp_152",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-12_CRISPR_opto_WIN_lfp_144",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-13_CRISPR_opto_vehicle_lfp_154",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-12_CRISPR_opto_WIN_lfp_145",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-13_CRISPR_opto_vehicle_lfp_155",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg245_2026-10-12_CRISPR_opto_WIN_lfp_146",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-21_CRISPR_opto_vehicle_lfp_241",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-22_CRISPR_opto_WIN_233",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-21_CRISPR_opto_vehicle_lfp_242",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-22_CRISPR_opto_WIN_234",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-21_CRISPR_opto_vehicle_lfp_243",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-22_CRISPR_opto_WIN_235",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-21_CRISPR_opto_vehicle_lfp_244",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-22_CRISPR_opto_WIN_236",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-21_CRISPR_opto_vehicle_lfp_245",
+      "tag": "CellsGReg",
+      "ch": 0
+    },
+    {
+      "prefix": "Sncg253_2026-10-22_CRISPR_opto_WIN_237",
+      "tag": "CellsGReg",
+      "ch": 0
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "waveforms",
+      "files": [
+        "waveforms.png",
+        "waveforms.svg"
+      ],
+      "description": "Mean of the cell averages +- SD"
+    },
+    {
+      "name": "boxplot",
+      "files": [
+        "boxplot.png",
+        "boxplot.svg"
+      ],
+      "description": "Box: sessions; dots: sessions; red x: animal means"
+    }
+  ],
+  "data": [
+    {
+      "name": "waveforms",
+      "files": [
+        "waveforms.feather"
+      ],
+      "description": "Mean of the cell averages +- SD (DF/F), time in ms from the pulse",
+      "rows": 868,
+      "columns": [
+        "CRISPR",
+        "Group",
+        "Time",
+        "Mean",
+        "Lower",
+        "Upper"
+      ]
+    },
+    {
+      "name": "responses",
+      "files": [
+        "responses.feather"
+      ],
+      "description": "Response of each session (DF/F)",
+      "rows": 62,
+      "columns": [
+        "Prefix",
+        "Animal",
+        "Sex",
+        "CRISPR",
+        "Group",
+        "PairID",
+        "NCells",
+        "Before",
+        "After",
+        "Response"
+      ]
+    },
+    {
+      "name": "reductions",
+      "files": [
+        "reductions.feather"
+      ],
+      "description": "% reduction of the response by the drug in each session pair",
+      "rows": 31,
+      "columns": [
+        "PairID",
+        "Animal",
+        "drug",
+        "veh",
+        "Reduction",
+        "CRISPR"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

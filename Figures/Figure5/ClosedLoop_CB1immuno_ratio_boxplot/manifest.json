@@ -1,0 +1,161 @@
+{
+  "identifier": "ClosedLoop_CB1immuno_ratio_boxplot",
+  "title": "CB1 immunostaining in the closed-loop CRISPR cohorts (ratio)",
+  "description": "Pyramidal layer intensity divided by the mean of 3 background areas, per section",
+  "created": "2026-12-01T10:43:34",
+  "script": {
+    "file": "20261201_1_ClosedLoop_CB1immuno_ratio_boxplot_pub.py",
+    "repo": "2p_code",
+    "commit": "5405a9631e1f5a13f1f46f607b2283fb857b4deb",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261201_1_ClosedLoop_CB1immuno_ratio_boxplot_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "16086821ea7702d894d9b3b72cdf99c97a917446",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": null,
+  "cache": {},
+  "n_sessions": 40,
+  "n_animals": null,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "Flp-Cnr1 vs Flp-Rosa26, Ratio",
+      "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+      "statistic": "chi2",
+      "value": 10.388487674625772,
+      "df": 1,
+      "n": "28 sections, 7 animals",
+      "p": 0.0025344608976409777
+    },
+    {
+      "comparison": "Cre-Cnr1 vs Flp-Rosa26, Ratio",
+      "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+      "statistic": "chi2",
+      "value": 10.653550998364764,
+      "df": 1,
+      "n": "24 sections, 6 animals",
+      "p": 0.0021959886418499996
+    },
+    {
+      "comparison": "Flp-Cnr1 vs Flp-Rosa26, LogRatio",
+      "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+      "statistic": "chi2",
+      "value": 9.816173088560205,
+      "df": 1,
+      "n": "28 sections, 7 animals",
+      "p": 0.0034566857552924546
+    },
+    {
+      "comparison": "Cre-Cnr1 vs Flp-Rosa26, LogRatio",
+      "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+      "statistic": "chi2",
+      "value": 10.381371895800761,
+      "df": 1,
+      "n": "24 sections, 6 animals",
+      "p": 0.002544241149410209
+    }
+  ],
+  "params": {
+    "feature": "Ratio",
+    "input": "cb1ko_ihc_analysis.xlsx",
+    "groups": {
+      "Flp-Rosa26": [
+        "SM238",
+        "SM239",
+        "SM240"
+      ],
+      "Flp-Cnr1": [
+        "SM212",
+        "SM213",
+        "SM214",
+        "SM227"
+      ],
+      "Cre-Cnr1": [
+        "SM220",
+        "SM221",
+        "SM222"
+      ]
+    }
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [],
+  "inputs": [
+    {
+      "name": "measurements",
+      "files": [
+        "measurements.feather"
+      ],
+      "description": "CB1 quantification, 4 measured areas per section",
+      "source": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis\\cb1ko_ihc_analysis.xlsx",
+      "rows": 160,
+      "columns": [
+        "Mouse",
+        "Section/Image",
+        "Area measured",
+        "Label",
+        "Area",
+        "Mean",
+        "StdDev",
+        "Min",
+        "Max",
+        "IntDen",
+        "RawIntDen",
+        "Background Mean",
+        "Band Mean - Background Mean"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "name": "boxplot",
+      "files": [
+        "boxplot.png",
+        "boxplot.svg"
+      ],
+      "description": "Left: linear axis; right: log axis. Box: sections; dots: sections; red x: animal means"
+    }
+  ],
+  "data": [
+    {
+      "name": "sections",
+      "files": [
+        "sections.feather"
+      ],
+      "description": "Intensity per section",
+      "rows": 40,
+      "columns": [
+        "Animal",
+        "Section",
+        "background1",
+        "background2",
+        "background3",
+        "SP",
+        "SectionID",
+        "Group",
+        "Baseline",
+        "Ratio",
+        "LogRatio"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "boxplot_stats",
+      "files": [
+        "boxplot_stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

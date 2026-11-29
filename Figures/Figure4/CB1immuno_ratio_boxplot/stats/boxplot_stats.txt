@@ -1,0 +1,11 @@
+CB1_quantification_long.feather
+Rosa26: n=8 stacks, 3 animals: ['246', '248', '253']
+Median Ratio = 1.7218465652563677
+Mean +- SD Ratio = 1.787844783628773 +- 0.23196189679744547
+Animal means: {'246': 1.902, '248': 1.843, '253': 1.534}
+Cnr1: n=6 stacks, 2 animals: ['243', '245']
+Median Ratio = 1.2964361306946186
+Mean +- SD Ratio = 1.3159396386281987 +- 0.08869556071541196
+Animal means: {'243': 1.238, '245': 1.394}
+ Ratio: CRISPR effect (LMM) **; p=0.0077, likelihood ratio: 7.092572154160564
+ LogRatio: CRISPR effect (LMM) **; p=0.0069, likelihood ratio: 7.30190164512797

@@ -1,0 +1,141 @@
+{
+  "identifier": "Sncg2P_SpikeRateSortedMixedQC",
+  "title": "Activity by cell type vs LFP spike rate: per session slopes, mixed model, screened CCK cells",
+  "description": "Slope of each cell type vs the LFP spike rate in the 25 spike rate sorted bins of 3c, per session; mixed model with mouse as random effect, tested vs 0 and vs the unity line in the expected direction; CCK cells of the cell screen",
+  "created": "2026-11-30T17:22:38",
+  "script": {
+    "file": "20261120_4b_Sncg2P_SpikeRateSortedMixedQC_pub.py",
+    "repo": "2p_code",
+    "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_4b_Sncg2P_SpikeRateSortedMixedQC_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [
+    "20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py"
+  ],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "cb736d02d4b824a51467026c935cd1a951fede7d",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+    "version": 3,
+    "fingerprint": "854fdaae37f0a090749c55285df3fd3b0e57e63f466dd81bf616a573e563bf90"
+  },
+  "cache": {},
+  "n_sessions": 23,
+  "n_animals": 6,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "CCK/CB1 BC, slope vs spike rate vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": -0.9663046857133195,
+      "df": null,
+      "n": "23 sessions, 6 mice",
+      "p": 0.3338917420728186
+    },
+    {
+      "comparison": "CCK/CB1 BC, slope vs spike rate vs unity (-1)",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": 8.317850707327482,
+      "df": null,
+      "n": "23 sessions, 6 mice",
+      "p": 8.957273829118674e-17
+    },
+    {
+      "comparison": "PC, slope vs spike rate vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": 4.38047640682718,
+      "df": null,
+      "n": "17 sessions, 3 mice",
+      "p": 1.1842011460558555e-05
+    },
+    {
+      "comparison": "PC, slope vs spike rate vs unity (+1)",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": -10.209816373178112,
+      "df": null,
+      "n": "17 sessions, 3 mice",
+      "p": 1.7920365388674012e-24
+    },
+    {
+      "comparison": "PV IN, slope vs spike rate vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": 4.9978422674173295,
+      "df": null,
+      "n": "6 sessions, 3 mice",
+      "p": 5.797537592325745e-07
+    },
+    {
+      "comparison": "PV IN, slope vs spike rate vs unity (+1)",
+      "test": "linear mixed model, random intercept per mouse, Wald test",
+      "statistic": "z",
+      "value": -4.79929835840939,
+      "df": null,
+      "n": "6 sessions, 3 mice",
+      "p": 1.5922244991273434e-06
+    }
+  ],
+  "params": {
+    "source_result": "Sncg2P_SpikeRateSortedQC",
+    "n_bins": 25,
+    "expected_slope": {
+      "Sncg": -1,
+      "Other": 1,
+      "PV": 1
+    }
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "session_slopes",
+      "files": [
+        "session_slopes.png",
+        "session_slopes.svg"
+      ],
+      "description": "Per session slope vs spike rate; marker = mouse, line = mean over sessions, dotted = unity (\u00b11)"
+    }
+  ],
+  "data": [
+    {
+      "name": "session_values",
+      "files": [
+        "session_values.feather"
+      ],
+      "description": "Slope of each cell type vs spike rate, per session",
+      "rows": 46,
+      "columns": [
+        "Prefix",
+        "Cohort",
+        "Animal",
+        "Trace",
+        "Slope"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

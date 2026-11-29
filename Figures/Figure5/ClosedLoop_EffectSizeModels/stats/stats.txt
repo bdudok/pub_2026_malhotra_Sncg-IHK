@@ -1,0 +1,56 @@
+CCK: 7130 seizures, 4 mice (SM002, SM018, SM019, SM020)
+CCK-Cnr1: 7455 seizures, 3 mice (SM212, SM214, SM242)
+Dlx-Rosa: 4875 seizures, 3 mice (SM234, SM235, SM236)
+Dlx-Cnr1: 10022 seizures, 4 mice (SM039, SM040, SM043, SM220)
+
+Model 1 (cohorts without Cnr1 deletion), random intercept per mouse: Y ~ Stim * C(Opsin, Treatment('CCK'))
+                      Mixed Linear Model Regression Results
+=================================================================================
+Model:                    MixedLM         Dependent Variable:         Y          
+No. Observations:         12005           Method:                     REML       
+No. Groups:               7               Scale:                      1.0502     
+Min. group size:          191             Log-Likelihood:             -17347.7877
+Max. group size:          3820            Converged:                  Yes        
+Mean group size:          1715.0                                                 
+---------------------------------------------------------------------------------
+                                       Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+---------------------------------------------------------------------------------
+Intercept                               1.180    0.097 12.222 0.000  0.990  1.369
+C(Opsin, Treatment('CCK'))[T.Dlx]       0.250    0.149  1.674 0.094 -0.043  0.542
+Stim                                   -0.045    0.024 -1.837 0.066 -0.092  0.003
+Stim:C(Opsin, Treatment('CCK'))[T.Dlx] -0.119    0.038 -3.134 0.002 -0.194 -0.045
+Group Var                               0.036    0.023                           
+=================================================================================
+
+
+Model 2 (all cohorts), random intercept per mouse: Y ~ Stim * Cnr1 * C(Opsin, Treatment('CCK'))
+                        Mixed Linear Model Regression Results
+======================================================================================
+Model:                       MixedLM          Dependent Variable:          Y          
+No. Observations:            29482            Method:                      REML       
+No. Groups:                  14               Scale:                       1.4120     
+Min. group size:             191              Log-Likelihood:              -46958.9462
+Max. group size:             3820             Converged:                   Yes        
+Mean group size:             2105.9                                                   
+--------------------------------------------------------------------------------------
+                                            Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+--------------------------------------------------------------------------------------
+Intercept                                    1.179    0.105 11.202 0.000  0.973  1.386
+C(Opsin, Treatment('CCK'))[T.Dlx]            0.249    0.163  1.530 0.126 -0.070  0.569
+Stim                                        -0.045    0.028 -1.585 0.113 -0.100  0.011
+Stim:C(Opsin, Treatment('CCK'))[T.Dlx]      -0.119    0.044 -2.703 0.007 -0.206 -0.033
+Cnr1                                         0.269    0.160  1.677 0.094 -0.045  0.583
+Cnr1:C(Opsin, Treatment('CCK'))[T.Dlx]      -0.367    0.228 -1.608 0.108 -0.815  0.080
+Stim:Cnr1                                   -0.030    0.039 -0.771 0.441 -0.108  0.047
+Stim:Cnr1:C(Opsin, Treatment('CCK'))[T.Dlx] -0.144    0.057 -2.518 0.012 -0.256 -0.032
+Group Var                                    0.043    0.016                           
+======================================================================================
+
+
+Light effect on normalized seizure duration, and effect of Cnr1 deletion on the light effect
+CCK: light effect -0.045 (95% CI -0.092 to 0.003), z = -1.84, p = 0.06619; n = 7130 seizures, 4 mice
+CCK-Cnr1: light effect -0.075 (95% CI -0.129 to -0.021), z = -2.72, p = 0.006492; n = 7455 seizures, 3 mice
+  Cnr1 deletion effect on the light effect: -0.030 (95% CI -0.108 to 0.047), z = -0.77, p = 0.4408; n = 14585 seizures, 7 mice
+Dlx-Rosa: light effect -0.164 (95% CI -0.222 to -0.106), z = -5.58, p = 2.351e-08; n = 4875 seizures, 3 mice
+Dlx-Cnr1: light effect -0.339 (95% CI -0.385 to -0.292), z = -14.25, p = 4.346e-46; n = 10022 seizures, 4 mice
+  Cnr1 deletion effect on the light effect: -0.174 (95% CI -0.256 to -0.093), z = -4.20, p = 2.654e-05; n = 14897 seizures, 7 mice

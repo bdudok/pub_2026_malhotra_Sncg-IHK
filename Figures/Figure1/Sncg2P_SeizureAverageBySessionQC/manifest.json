@@ -1,0 +1,577 @@
+{
+  "identifier": "Sncg2P_SeizureAverageBySessionQC",
+  "title": "Average seizure response by cell type, time normalized to the seizure duration, mean of sessions, screened CCK cells (from NWB files)",
+  "description": "DF/F (z) of CCK/CB1 BCs, PCs and PV INs and the spike rate of the LFP around seizures, averaged within each session, then mean and SEM over sessions; seizures of the DataSet, CCK cells of the cell screen",
+  "created": "2026-11-30T15:47:25",
+  "script": {
+    "file": "20261121_3e_Sncg2P_SeizureAverageBySessionQC_pub.py",
+    "repo": "2p_code",
+    "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261121_3e_Sncg2P_SeizureAverageBySessionQC_pub.py"
+  },
+  "plot_script": {
+    "file": "20261121_3e_Sncg2P_SeizureAverageBySessionQC_plot.py",
+    "repo": "2p_code",
+    "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261121_3e_Sncg2P_SeizureAverageBySessionQC_plot.py"
+  },
+  "plotted": "2026-11-30T15:47:34",
+  "steps": [],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "cb736d02d4b824a51467026c935cd1a951fede7d",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+    "version": 3,
+    "fingerprint": "854fdaae37f0a090749c55285df3fd3b0e57e63f466dd81bf616a573e563bf90"
+  },
+  "cache": {
+    "stretched": {
+      "computed": "2026-11-30T15:47:24",
+      "dict": true,
+      "items": {
+        "seizures": "seizures.feather",
+        "session_cells": "session_cells.feather",
+        "stretched_Sncg": "stretched_Sncg.npy",
+        "stretched_rows_Sncg": "stretched_rows_Sncg.feather",
+        "stretched_Other": "stretched_Other.npy",
+        "stretched_rows_Other": "stretched_rows_Other.feather",
+        "stretched_PV": "stretched_PV.npy",
+        "stretched_rows_PV": "stretched_rows_PV.feather",
+        "stretched_SpikeRate": "stretched_SpikeRate.npy",
+        "stretched_rows_SpikeRate": "stretched_rows_SpikeRate.feather"
+      },
+      "descriptions": {
+        "seizures": "Seizures used: start and stop frame",
+        "session_cells": "Seizures and cells of each session",
+        "stretched_Sncg": "Sncg: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+        "stretched_Other": "Other: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+        "stretched_PV": "PV: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+        "stretched_SpikeRate": "SpikeRate: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+        "stretched_rows_Sncg": "Sncg: session of each row of stretched_Sncg",
+        "stretched_rows_Other": "Other: session of each row of stretched_Other",
+        "stretched_rows_PV": "PV: session of each row of stretched_PV",
+        "stretched_rows_SpikeRate": "SpikeRate: session of each row of stretched_SpikeRate"
+      },
+      "script": {
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false
+      },
+      "library": {
+        "repo": "LNCM-lib",
+        "commit": "cb736d02d4b824a51467026c935cd1a951fede7d",
+        "dirty": false,
+        "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+      }
+    }
+  },
+  "n_sessions": 23,
+  "n_animals": 6,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [],
+  "params": {
+    "lfp_ch": 1,
+    "fps": 15.6,
+    "window_w": 156,
+    "stretch_w": 156,
+    "edge": 100,
+    "rate_framesize": 64,
+    "alt_tag": "QC"
+  },
+  "nwb_path": "D:\\Shares\\Data\\Publication_DataSharing\\2024-Sncg-IHK\\Calcium imaging",
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "R",
+      "lfp_ch": 1
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "seizure_average",
+      "files": [
+        "seizure_average.png",
+        "seizure_average.svg"
+      ],
+      "description": "Mean and SEM over sessions (each the mean of its seizures); shaded: seizure, time normalized to its duration; the scale bar applies before and after the seizure"
+    }
+  ],
+  "data": [
+    {
+      "name": "seizures",
+      "files": [
+        "seizures.feather"
+      ],
+      "description": "Seizures used: start and stop frame",
+      "rows": 161,
+      "columns": [
+        "Cohort",
+        "Prefix",
+        "Event",
+        "StartFrame",
+        "StopFrame",
+        "Duration(s)"
+      ]
+    },
+    {
+      "name": "session_cells",
+      "files": [
+        "session_cells.feather"
+      ],
+      "description": "Seizures and cells of each session",
+      "rows": 23,
+      "columns": [
+        "Prefix",
+        "Cohort",
+        "Seizures",
+        "n_Sncg",
+        "n_Other",
+        "n_PV"
+      ]
+    },
+    {
+      "name": "stretched_Sncg",
+      "files": [
+        "stretched_Sncg.npy"
+      ],
+      "description": "Sncg: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        161,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "stretched_rows_Sncg",
+      "files": [
+        "stretched_rows_Sncg.feather"
+      ],
+      "description": "Sncg: session of each row of stretched_Sncg",
+      "rows": 161,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "stretched_Other",
+      "files": [
+        "stretched_Other.npy"
+      ],
+      "description": "Other: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        108,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "stretched_rows_Other",
+      "files": [
+        "stretched_rows_Other.feather"
+      ],
+      "description": "Other: session of each row of stretched_Other",
+      "rows": 108,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "stretched_PV",
+      "files": [
+        "stretched_PV.npy"
+      ],
+      "description": "PV: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        53,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "stretched_rows_PV",
+      "files": [
+        "stretched_rows_PV.feather"
+      ],
+      "description": "PV: session of each row of stretched_PV",
+      "rows": 53,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "stretched_SpikeRate",
+      "files": [
+        "stretched_SpikeRate.npy"
+      ],
+      "description": "SpikeRate: trace of each seizure (seizures x points), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        161,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "stretched_rows_SpikeRate",
+      "files": [
+        "stretched_rows_SpikeRate.feather"
+      ],
+      "description": "SpikeRate: session of each row of stretched_SpikeRate",
+      "rows": 161,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "session_Sncg",
+      "files": [
+        "session_Sncg.npy"
+      ],
+      "description": "Sncg: mean trace of the seizures of each session (sessions x points, rows as in sessions_Sncg), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        23,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "sessions_Sncg",
+      "files": [
+        "sessions_Sncg.feather"
+      ],
+      "description": "Sncg: sessions of session_Sncg",
+      "rows": 23,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "session_Other",
+      "files": [
+        "session_Other.npy"
+      ],
+      "description": "Other: mean trace of the seizures of each session (sessions x points, rows as in sessions_Other), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        17,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "sessions_Other",
+      "files": [
+        "sessions_Other.feather"
+      ],
+      "description": "Other: sessions of session_Other",
+      "rows": 17,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "session_PV",
+      "files": [
+        "session_PV.npy"
+      ],
+      "description": "PV: mean trace of the seizures of each session (sessions x points, rows as in sessions_PV), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        6,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "sessions_PV",
+      "files": [
+        "sessions_PV.feather"
+      ],
+      "description": "PV: sessions of session_PV",
+      "rows": 6,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "session_SpikeRate",
+      "files": [
+        "session_SpikeRate.npy"
+      ],
+      "description": "SpikeRate: mean trace of the seizures of each session (sessions x points, rows as in sessions_SpikeRate), 156 frames before, 156 points of the seizure, 156 frames after",
+      "shape": [
+        23,
+        468
+      ],
+      "dtype": "float64"
+    },
+    {
+      "name": "sessions_SpikeRate",
+      "files": [
+        "sessions_SpikeRate.feather"
+      ],
+      "description": "SpikeRate: sessions of session_SpikeRate",
+      "rows": 23,
+      "columns": [
+        "Prefix"
+      ]
+    },
+    {
+      "name": "average",
+      "files": [
+        "average.feather"
+      ],
+      "description": "Mean and SEM over sessions at each point (n = sessions with a value); points: window before, seizure, window after",
+      "rows": 1872,
+      "columns": [
+        "Trace",
+        "Point",
+        "Mean",
+        "SEM",
+        "n"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "identifier": "ECB_IHK_example_BL6-47_171_550",
+  "title": "Example: LFP, eCB and GECO around seizures (BL6-47_2026-01-26_placefield_171)",
+  "description": "Representative example of one session. LFP: band-pass filtered and decimated. eCB and GECO: mean of the ROIs (z-scored DF/F), Gaussian smoothed",
+  "created": "2026-11-28T13:09:25",
+  "script": {
+    "file": "20261115_3_ECB_IHK_PlotSz_example_result_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3_ECB_IHK_PlotSz_example_result_pub.py"
+  },
+  "plot_script": {
+    "file": "20261115_3_ECB_IHK_PlotSz_example_result_plot.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3_ECB_IHK_PlotSz_example_result_plot.py"
+  },
+  "plotted": "2026-11-28T13:09:30",
+  "steps": [],
+  "processing_steps": [
+    "20261001_1_ECB_IHK_ConstructDataset.py",
+    "20261001_1c_ECB_IHK_ConstructDataset-addSLROI.py",
+    "20261002_2_ECB_IHK_PullProc.py",
+    "20261008_1_ECB_IHK_ExcludeMice.py"
+  ],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final",
+    "version": 2,
+    "fingerprint": "ad447bc146398226589af6f924972e1a743820221f33aaccc8a44604d4a1300c"
+  },
+  "cache": {},
+  "n_sessions": 1,
+  "n_animals": 1,
+  "mice_error": null,
+  "upload_sessions": true,
+  "tests": [],
+  "params": {
+    "prefix": "BL6-47_2026-01-26_placefield_171",
+    "start_sec": 550,
+    "stop_sec": 1075,
+    "cells_tag": "LargeROIsRe",
+    "spiketag": "AE_2",
+    "lfp_band": [
+      5.0,
+      500.0
+    ],
+    "lfp_decimate": 10,
+    "smooth_sec": 1,
+    "trim_sec": 2,
+    "min_sz_sec": 10,
+    "fps": 20.00000560000157
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_171",
+      "tag": "LargeROIsRe",
+      "ch": 0,
+      "spiketag": "AE_2"
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_171",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "LFP_with_2P",
+      "files": [
+        "LFP_with_2P.png",
+        "LFP_with_2P.svg"
+      ],
+      "description": "Top: LFP. Bottom: mean eCB (green) and GECO (red). Blue: seizures"
+    }
+  ],
+  "data": [
+    {
+      "name": "lfp",
+      "files": [
+        "lfp.feather"
+      ],
+      "description": "LFP in the time window: 5.0-500.0 Hz, 500.0 Hz sampling. Time in s",
+      "rows": 262500,
+      "columns": [
+        "Time",
+        "LFP"
+      ]
+    },
+    {
+      "name": "seizures",
+      "files": [
+        "seizures.feather"
+      ],
+      "description": "Seizures longer than 10 s that overlap the time window. Time in s",
+      "rows": 6,
+      "columns": [
+        "Start",
+        "Stop"
+      ]
+    },
+    {
+      "name": "traces",
+      "files": [
+        "traces.feather"
+      ],
+      "description": "Mean of the ROIs (z-scored DF/F) in the time window, smoothed. Time in s",
+      "rows": 10500,
+      "columns": [
+        "Time",
+        "eCB",
+        "GECO"
+      ]
+    }
+  ],
+  "stats": []
+}

@@ -1,0 +1,689 @@
+{
+  "name": "2024-Sncg-IHK",
+  "title": "2024-Sncg-IHK",
+  "updated": "2026-12-01T12:04:34",
+  "results": [
+    {
+      "identifier": "Sncg2P_SeizureAverageBySessionQC",
+      "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+      "figure": "Figure1",
+      "panel": "E",
+      "final_figure": "Figure1",
+      "final_panel": "E",
+      "title": "Average seizure response by cell type, time normalized to the seizure duration, mean of sessions, screened CCK cells (from NWB files)",
+      "result_created": "2026-11-30T15:47:25",
+      "script": {
+        "file": "20261121_3e_Sncg2P_SeizureAverageBySessionQC_pub.py",
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261121_3e_Sncg2P_SeizureAverageBySessionQC_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [],
+      "n_sessions": 23,
+      "upload_sessions": false,
+      "tests": []
+    },
+    {
+      "identifier": "Sncg2P_SeizureResponseQC",
+      "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+      "figure": "Figure1",
+      "panel": "F",
+      "final_figure": "Figure1",
+      "final_panel": "F",
+      "title": "Seizure response of CCK/CB1 BCs, PCs and PV INs, screened CCK cells (two-photon imaging, from NWB files)",
+      "result_created": "2026-11-30T16:02:47",
+      "script": {
+        "file": "20261120_3_Sncg2P_SeizureResponseQC_pub.py",
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_3_Sncg2P_SeizureResponseQC_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [],
+      "n_sessions": 23,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "CCK/CB1 BC: seizure response vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+          "statistic": "z",
+          "value": -1.9409174620164362,
+          "df": null,
+          "n": "23 sessions, 6 mice",
+          "p": 0.052268289596437326
+        },
+        {
+          "comparison": "PC: seizure response vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+          "statistic": "z",
+          "value": 2.0713950079463337,
+          "df": null,
+          "n": "17 sessions, 3 mice",
+          "p": 0.038321897035777125
+        },
+        {
+          "comparison": "PV IN: seizure response vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+          "statistic": "z",
+          "value": 4.21400140961069,
+          "df": null,
+          "n": "6 sessions, 3 mice",
+          "p": 2.508857177618622e-05
+        },
+        {
+          "comparison": "PC vs CCK/CB1 BC: seizure response (paired by session)",
+          "test": "linear mixed model on the per session difference, random intercept per mouse, Wald test vs 0",
+          "statistic": "z",
+          "value": 2.016487158203619,
+          "df": null,
+          "n": "17 sessions, 3 mice",
+          "p": 0.04374905972398514
+        },
+        {
+          "comparison": "PV IN vs CCK/CB1 BC: seizure response (paired by session)",
+          "test": "linear mixed model on the per session difference, random intercept per mouse, Wald test vs 0",
+          "statistic": "z",
+          "value": 2.0339066219875366,
+          "df": null,
+          "n": "6 sessions, 3 mice",
+          "p": 0.041961011180703736
+        }
+      ]
+    },
+    {
+      "identifier": "Sncg2P_SpikeRateSortedQC",
+      "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+      "figure": "Figure1",
+      "panel": "G",
+      "final_figure": "Figure1",
+      "final_panel": "G",
+      "title": "Activity by cell type in 1 s bins sorted by LFP spike rate, screened CCK cells (from NWB files)",
+      "result_created": "2026-11-30T16:04:17",
+      "script": {
+        "file": "20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py",
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [],
+      "n_sessions": 23,
+      "upload_sessions": false,
+      "tests": []
+    },
+    {
+      "identifier": "Sncg2P_SpikeRateSortedMixedQC",
+      "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+      "figure": "Figure1",
+      "panel": "G",
+      "final_figure": "Figure1",
+      "final_panel": "G",
+      "title": "Activity by cell type vs LFP spike rate: per session slopes, mixed model, screened CCK cells",
+      "result_created": "2026-11-30T17:22:38",
+      "script": {
+        "file": "20261120_4b_Sncg2P_SpikeRateSortedMixedQC_pub.py",
+        "repo": "2p_code",
+        "commit": "acb7f73f1f102b90bc2a2cad8566e67333f9b611",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_4b_Sncg2P_SpikeRateSortedMixedQC_pub.py"
+      },
+      "steps": [
+        "20261120_3c_Sncg2P_SpikeRateSortedQC_pub.py"
+      ],
+      "processing_steps": [],
+      "n_sessions": 23,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "CCK/CB1 BC, slope vs spike rate vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": -0.9663046857133195,
+          "df": null,
+          "n": "23 sessions, 6 mice",
+          "p": 0.3338917420728186
+        },
+        {
+          "comparison": "CCK/CB1 BC, slope vs spike rate vs unity (-1)",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": 8.317850707327482,
+          "df": null,
+          "n": "23 sessions, 6 mice",
+          "p": 8.957273829118674e-17
+        },
+        {
+          "comparison": "PC, slope vs spike rate vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": 4.38047640682718,
+          "df": null,
+          "n": "17 sessions, 3 mice",
+          "p": 1.1842011460558555e-05
+        },
+        {
+          "comparison": "PC, slope vs spike rate vs unity (+1)",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": -10.209816373178112,
+          "df": null,
+          "n": "17 sessions, 3 mice",
+          "p": 1.7920365388674012e-24
+        },
+        {
+          "comparison": "PV IN, slope vs spike rate vs 0",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": 4.9978422674173295,
+          "df": null,
+          "n": "6 sessions, 3 mice",
+          "p": 5.797537592325745e-07
+        },
+        {
+          "comparison": "PV IN, slope vs spike rate vs unity (+1)",
+          "test": "linear mixed model, random intercept per mouse, Wald test",
+          "statistic": "z",
+          "value": -4.79929835840939,
+          "df": null,
+          "n": "6 sessions, 3 mice",
+          "p": 1.5922244991273434e-06
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_SzDuration_Sncg",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure2",
+      "panel": "E",
+      "final_figure": "Figure2",
+      "final_panel": "E",
+      "title": "Closed-loop opto stimulation, seizure duration: CCK/CB1 BC stimulation (Sncg-FlpO, fDIO-ChR)",
+      "result_created": "2026-11-28T13:08:16",
+      "script": {
+        "file": "20261116_1_ClosedLoop_SzDuration_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1_ClosedLoop_SzDuration_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+      ],
+      "n_sessions": 9,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Light ON vs OFF, duration after trigger",
+          "test": "mixed model on log duration, Light fixed, mouse random",
+          "statistic": "F",
+          "value": 3.8724844854579907,
+          "df": "1, 7311",
+          "n": "3678 OFF, 3635 ON seizures, 4 mice",
+          "p": 0.04912154933389704
+        }
+      ]
+    },
+    {
+      "identifier": "ECB_IHK_example_BL6-47_171_550",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SZanalysis_final",
+      "figure": "Figure3",
+      "panel": "D",
+      "final_figure": "Figure3",
+      "final_panel": "D",
+      "title": "Example: LFP, eCB and GECO around seizures (BL6-47_2026-01-26_placefield_171)",
+      "result_created": "2026-11-28T13:09:25",
+      "script": {
+        "file": "20261115_3_ECB_IHK_PlotSz_example_result_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3_ECB_IHK_PlotSz_example_result_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "20261001_1_ECB_IHK_ConstructDataset.py",
+        "20261001_1c_ECB_IHK_ConstructDataset-addSLROI.py",
+        "20261002_2_ECB_IHK_PullProc.py",
+        "20261008_1_ECB_IHK_ExcludeMice.py"
+      ],
+      "n_sessions": 1,
+      "upload_sessions": true,
+      "tests": []
+    },
+    {
+      "identifier": "ECB_IHK_GECO_eCB_xcorr",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SZanalysis_final",
+      "figure": "Figure3",
+      "panel": "E-F",
+      "final_figure": "Figure3",
+      "final_panel": "E-F",
+      "title": "Cross-correlation of GECO and eCB within immobility",
+      "result_created": "2026-11-28T13:17:27",
+      "script": {
+        "file": "20261115_3b_ECB_IHK_xcorr_result_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3b_ECB_IHK_xcorr_result_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "20261001_1_ECB_IHK_ConstructDataset.py",
+        "20261001_1c_ECB_IHK_ConstructDataset-addSLROI.py",
+        "20261002_2_ECB_IHK_PullProc.py",
+        "20261008_1_ECB_IHK_ExcludeMice.py"
+      ],
+      "n_sessions": 26,
+      "upload_sessions": true,
+      "tests": [
+        {
+          "comparison": "z at sigma = 3 s, lag = 1.4 s vs chance (0)",
+          "test": "LMM (animal as random intercept, REML), intercept, df = animals - 1",
+          "statistic": "t",
+          "value": 4.521168587098622,
+          "df": 2,
+          "n": "26 sessions, 3 animals",
+          "p": 0.045601092602866815
+        }
+      ]
+    },
+    {
+      "identifier": "CB1immuno_ratio_boxplot",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\Confocal\\CRISPR-IPSP\\For CB1 quantification",
+      "figure": "Figure4",
+      "panel": "B",
+      "final_figure": "Figure4",
+      "final_panel": "B",
+      "title": "CB1 immunostaining in Rosa26 and Cnr1 CRISPR mice (ratio)",
+      "result_created": "2026-11-28T13:17:39",
+      "script": {
+        "file": "20261115_1b_CRISPR_CB1immuno_ratio_boxplot_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.CRISPR_IPSP/20261115_1b_CRISPR_CB1immuno_ratio_boxplot_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [],
+      "n_sessions": 14,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Cnr1 vs Rosa26, Ratio",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 7.092572154160564,
+          "df": 1,
+          "n": "14 stacks, 5 animals",
+          "p": 0.007740407624755753
+        },
+        {
+          "comparison": "Cnr1 vs Rosa26, LogRatio",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 7.30190164512797,
+          "df": 1,
+          "n": "14 stacks, 5 animals",
+          "p": 0.00688816701718588
+        }
+      ]
+    },
+    {
+      "identifier": "CRISPR_WIN_oeIPSP",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\CRISPR-IPSP\\_WIN_effect",
+      "figure": "Figure4",
+      "panel": "C-E",
+      "final_figure": "Figure4",
+      "final_panel": "C-E",
+      "title": "WIN effect on the evoked IPSP in Rosa26 and Cnr1 CRISPR mice",
+      "result_created": "2026-11-28T13:19:15",
+      "script": {
+        "file": "20261115_7b_CRISPR_WIN_oeIPSP_result_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.CRISPR_IPSP/20261115_7b_CRISPR_WIN_oeIPSP_result_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "20261001_1_CRISPR_WIN_ConstructDataset.py",
+        "20261001_2a_CRISPR_WIN_GeviReg.py",
+        "20261010_2_CRISPR_WIN_DilPullProc2.py",
+        "20261010_3_CRISPR_WIN_pull-Vm2.py",
+        "20261013_4_CRISPR_WIN_cellScreen2-IPSP.py",
+        "20261013_5_CRISPR_WIN-cellScreen-labelDS2.py"
+      ],
+      "n_sessions": 62,
+      "upload_sessions": true,
+      "tests": [
+        {
+          "comparison": "Rosa26: WIN vs vehicle, Response",
+          "test": "paired t-test, two-sided",
+          "statistic": "t",
+          "value": 6.796469085963649,
+          "df": 15,
+          "n": "16 session pairs, 3 animals",
+          "p": 6.028750180290901e-06
+        },
+        {
+          "comparison": "Rosa26: WIN vs vehicle, Response",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 35.75770351995453,
+          "df": 1,
+          "n": "32 sessions, 3 animals",
+          "p": 2.234466746512094e-09
+        },
+        {
+          "comparison": "Cnr1: WIN vs vehicle, Response",
+          "test": "paired t-test, two-sided",
+          "statistic": "t",
+          "value": 11.918984065500938,
+          "df": 14,
+          "n": "15 session pairs, 3 animals",
+          "p": 1.020256612254898e-08
+        },
+        {
+          "comparison": "Cnr1: WIN vs vehicle, Response",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 38.88599232477574,
+          "df": 1,
+          "n": "30 sessions, 3 animals",
+          "p": 4.492930426007617e-10
+        },
+        {
+          "comparison": "Cnr1 vs Rosa26, % reduction by WIN",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 11.064619543677054,
+          "df": 1,
+          "n": "31 session pairs, 6 animals",
+          "p": 0.0008799064256287057
+        },
+        {
+          "comparison": "WIN x CRISPR interaction, Response",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 0.44907701142284395,
+          "df": 1,
+          "n": "62 sessions, 6 animals",
+          "p": 0.502773593090307
+        },
+        {
+          "comparison": "Cnr1 vs Rosa26, veh sessions, Response",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 2.0839735720544184,
+          "df": 1,
+          "n": "31 sessions, 6 animals",
+          "p": 0.14885224514397025
+        },
+        {
+          "comparison": "Cnr1 vs Rosa26, drug sessions, Response",
+          "test": "LMM (animal as random intercept), likelihood ratio test",
+          "statistic": "chi2",
+          "value": 9.343157672410513,
+          "df": 1,
+          "n": "31 sessions, 6 animals",
+          "p": 0.0022381954202224056
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_CB1immuno_ratio_boxplot",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure5",
+      "panel": "C",
+      "final_figure": "",
+      "final_panel": "",
+      "title": "CB1 immunostaining in the closed-loop CRISPR cohorts (ratio)",
+      "result_created": "2026-12-01T10:43:34",
+      "script": {
+        "file": "20261201_1_ClosedLoop_CB1immuno_ratio_boxplot_pub.py",
+        "repo": "2p_code",
+        "commit": "5405a9631e1f5a13f1f46f607b2283fb857b4deb",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261201_1_ClosedLoop_CB1immuno_ratio_boxplot_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [],
+      "n_sessions": 40,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Flp-Cnr1 vs Flp-Rosa26, Ratio",
+          "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+          "statistic": "chi2",
+          "value": 10.388487674625772,
+          "df": 1,
+          "n": "28 sections, 7 animals",
+          "p": 0.0025344608976409777
+        },
+        {
+          "comparison": "Cre-Cnr1 vs Flp-Rosa26, Ratio",
+          "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+          "statistic": "chi2",
+          "value": 10.653550998364764,
+          "df": 1,
+          "n": "24 sections, 6 animals",
+          "p": 0.0021959886418499996
+        },
+        {
+          "comparison": "Flp-Cnr1 vs Flp-Rosa26, LogRatio",
+          "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+          "statistic": "chi2",
+          "value": 9.816173088560205,
+          "df": 1,
+          "n": "28 sections, 7 animals",
+          "p": 0.0034566857552924546
+        },
+        {
+          "comparison": "Cre-Cnr1 vs Flp-Rosa26, LogRatio",
+          "test": "LMM (animal as random intercept), likelihood ratio test, p Sidak-adjusted for 2 comparisons",
+          "statistic": "chi2",
+          "value": 10.381371895800761,
+          "df": 1,
+          "n": "24 sections, 6 animals",
+          "p": 0.002544241149410209
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_SzDuration_Sncg_Cnr1",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure5",
+      "panel": "E",
+      "final_figure": "Figure5",
+      "final_panel": "E",
+      "title": "Closed-loop opto stimulation, seizure duration: CCK/CB1 BC stimulation, CCK/CB1 BC CB1R KO (Sncg-FlpO, fDIO-ChR, fDIO-Cas9-Cnr1)",
+      "result_created": "2026-11-28T13:08:27",
+      "script": {
+        "file": "20261116_1_ClosedLoop_SzDuration_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1_ClosedLoop_SzDuration_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+      ],
+      "n_sessions": 13,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Light ON vs OFF, duration after trigger",
+          "test": "mixed model on log duration, Light fixed, mouse random",
+          "statistic": "F",
+          "value": 11.303641038093456,
+          "df": "1, 7585",
+          "n": "3699 OFF, 3888 ON seizures, 3 mice",
+          "p": 0.0007773777734116079
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_SzDuration_Dlx_Rosa",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure5",
+      "panel": "H",
+      "final_figure": "Figure5",
+      "final_panel": "H",
+      "title": "Closed-loop opto stimulation, seizure duration: Pan-IN stimulation, control (Dlx-Cre, FLEX-ChR, FLEX-Cas9-Rosa)",
+      "result_created": "2026-11-28T13:08:37",
+      "script": {
+        "file": "20261116_1_ClosedLoop_SzDuration_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1_ClosedLoop_SzDuration_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+      ],
+      "n_sessions": 7,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Light ON vs OFF, duration after trigger",
+          "test": "mixed model on log duration, Light fixed, mouse random",
+          "statistic": "F",
+          "value": 26.28609080371403,
+          "df": "1, 4933",
+          "n": "2463 OFF, 2472 ON seizures, 3 mice",
+          "p": 3.056546023641242e-07
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_SzDuration_Dlx_Cnr1",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure5",
+      "panel": "K",
+      "final_figure": "Figure5",
+      "final_panel": "K",
+      "title": "Closed-loop opto stimulation, seizure duration: Pan-IN stimulation, pan-IN CB1R KO (Dlx-Cre, FLEX-ChR, FLEX-Cas9-Cnr1)",
+      "result_created": "2026-11-28T13:08:47",
+      "script": {
+        "file": "20261116_1_ClosedLoop_SzDuration_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1_ClosedLoop_SzDuration_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+      ],
+      "n_sessions": 16,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "Light ON vs OFF, duration after trigger",
+          "test": "mixed model on log duration, Light fixed, mouse random",
+          "statistic": "F",
+          "value": 6.596620662626882,
+          "df": "1, 11007",
+          "n": "5621 OFF, 5388 ON seizures, 4 mice",
+          "p": 0.010230317557986847
+        }
+      ]
+    },
+    {
+      "identifier": "ClosedLoop_EffectSizeModels",
+      "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis",
+      "figure": "Figure5",
+      "panel": "M",
+      "final_figure": "Figure5",
+      "final_panel": "M",
+      "title": "Closed-loop opto stimulation: light effect on normalized seizure duration by cohort, and the effect of CB1 deletion",
+      "result_created": "2026-11-28T13:09:15",
+      "script": {
+        "file": "20261116_1b_ClosedLoop_EffectSizeModels_pub.py",
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false,
+        "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1b_ClosedLoop_EffectSizeModels_pub.py"
+      },
+      "steps": [],
+      "processing_steps": [
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+        "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+      ],
+      "n_sessions": 38,
+      "upload_sessions": false,
+      "tests": [
+        {
+          "comparison": "CCK: Light ON vs OFF, normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -1.8371351510738374,
+          "df": null,
+          "n": "7130 seizures, 4 mice",
+          "p": 0.06618994610353901
+        },
+        {
+          "comparison": "CCK-Cnr1: Light ON vs OFF, normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -2.7218614880622645,
+          "df": null,
+          "n": "7455 seizures, 3 mice",
+          "p": 0.006491534463551939
+        },
+        {
+          "comparison": "CCK: Cnr1 deletion vs control, light effect on normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -0.770878930671875,
+          "df": null,
+          "n": "14585 seizures, 7 mice",
+          "p": 0.4407786966843803
+        },
+        {
+          "comparison": "Dlx-Rosa: Light ON vs OFF, normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -5.5839812595408045,
+          "df": null,
+          "n": "4875 seizures, 3 mice",
+          "p": 2.3507404740313102e-08
+        },
+        {
+          "comparison": "Dlx-Cnr1: Light ON vs OFF, normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -14.252156356740624,
+          "df": null,
+          "n": "10022 seizures, 4 mice",
+          "p": 4.346497577748156e-46
+        },
+        {
+          "comparison": "Dlx: Cnr1 deletion vs control, light effect on normalized seizure duration",
+          "test": "Wald z test of a linear contrast, mixed model",
+          "statistic": "z",
+          "value": -4.201256426326431,
+          "df": null,
+          "n": "14897 seizures, 7 mice",
+          "p": 2.6543772941309186e-05
+        }
+      ]
+    }
+  ]
+}

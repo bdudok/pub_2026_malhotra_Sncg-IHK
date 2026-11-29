@@ -1,0 +1,33 @@
+IPSP-CRISPR-Sncg-WIN-3-pub
+Rosa26 veh: n=235 cells, 16 sessions, 3 animals
+2M : ['Sncg246', 'Sncg248']
+1F : ['Sncg253']
+Median Response = -0.04040373860288303
+Mean +- SD Response = -0.05631632285362981 +- 0.030192887121049054
+Rosa26 drug: n=239 cells, 16 sessions, 3 animals
+2M : ['Sncg246', 'Sncg248']
+1F : ['Sncg253']
+Median Response = -0.003136659092904499
+Mean +- SD Response = -0.003542007830161095 +- 0.0032290193779028063
+ Rosa26 drug vs veh, paired by session ***; t = 6.796469085963649; p = 6.028750180290901e-06, df=15
+ Rosa26 drug effect (LMM) p=0.0000, likelihood ratio: 35.75770351995453
+ Rosa26 % reduction by pair: mean +- SD = 91.8 +- 12.6, median = 95.7, n=16 pairs
+ Rosa26 % reduction by animal: {'Sncg246': 95.4, 'Sncg248': 81.1, 'Sncg253': 98.0}
+Cnr1 veh: n=215 cells, 15 sessions, 3 animals
+2M : ['Sncg243', 'Sncg245']
+1F : ['Sncg251']
+Median Response = -0.08506353864585325
+Mean +- SD Response = -0.08249984548845493 +- 0.024208710550991556
+Cnr1 drug: n=213 cells, 15 sessions, 3 animals
+2M : ['Sncg243', 'Sncg245']
+1F : ['Sncg251']
+Median Response = -0.040234924801952746
+Mean +- SD Response = -0.03519761743991653 +- 0.0138816922356875
+ Cnr1 drug vs veh, paired by session ***; t = 11.918984065500938; p = 1.020256612254898e-08, df=14
+ Cnr1 drug effect (LMM) p=0.0000, likelihood ratio: 38.88599232477574
+ Cnr1 % reduction by pair: mean +- SD = 58.4 +- 11.8, median = 56.0, n=15 pairs
+ Cnr1 % reduction by animal: {'Sncg243': 52.4, 'Sncg245': 68.2, 'Sncg251': 54.7}
+ % reduction CRISPR effect p=0.0009, likelihood ratio: 11.064619543677054
+ Drug x CRISPR interaction p=0.5028, likelihood ratio: 0.44907701142284395
+ veh sessions only, CRISPR effect p=0.1489, likelihood ratio: 2.0839735720544184
+ drug sessions only, CRISPR effect p=0.0022, likelihood ratio: 9.343157672410513
