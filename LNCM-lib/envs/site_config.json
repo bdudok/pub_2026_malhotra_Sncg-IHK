@@ -1,0 +1,33 @@
+{
+  "python36_executable": "N:/envs/Barna/envs/lncm36/python.exe",
+  "EDF_fs_key":
+    {"version_specific":{
+      "6": "sample_rate",
+      "11": "sample_frequency"
+    }
+  },
+  "alt_processed_paths": [
+    "E:/ExtDrives/LNCM1/_Processed/",
+    "E:/ExtDrives/LNCM7/_Processed/",
+    "K:/_Processed/",
+    "E:/ExtDrives/LNCM11/_Processed/",
+    "\\\\smb-main.ad.bcm.edu\\bcm-neuro-dudok\\_Processed/"
+  ],
+  "alt_raw_paths": [
+    "E:/ExtDrives/LNCM2/_RawData/",
+    "E:/ExtDrives/LNCM6/_RawData/"
+  ],
+  "ledcal": 230,
+  "scratch_disk": "E:/tmp/",
+  "nwb_scratch": "E:/NWB_scratch",
+  "uv_env_dir": "N:/envs",
+  "lab_identifier": "BCM_LNCM_Dudoklab",
+  "use_baserow": false,
+  "default_lap_length": 200,
+  "job_queue": {
+    "api_port": 8765,
+    "dashboard_port": 8766,
+    "data_dir": "N:/jobqueue",
+    "server": "SVR-LNCM-01"
+  }
+}

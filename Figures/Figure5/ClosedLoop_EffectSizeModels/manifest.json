@@ -1,0 +1,306 @@
+{
+  "identifier": "ClosedLoop_EffectSizeModels",
+  "title": "Closed-loop opto stimulation: light effect on normalized seizure duration by cohort, and the effect of CB1 deletion",
+  "description": "Mixed models of seizure duration after the trigger, normalized to the median Light OFF duration of each mouse; light effect of each cohort and CRISPR effect as linear contrasts",
+  "created": "2026-11-28T13:09:15",
+  "script": {
+    "file": "20261116_1b_ClosedLoop_EffectSizeModels_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/closedloop_seziures/20261116_1b_ClosedLoop_EffectSizeModels_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [],
+  "processing_steps": [
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step01_PreProcKDE.py",
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step02_TriggerPSTH_v2m.py",
+    "ClosedLoop/ClosedLoop_Measure-Export/Process_DLX_20241128_current/Step03_TriggerTable_ClosedLoop.py"
+  ],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": null,
+  "cache": {},
+  "n_sessions": 38,
+  "n_animals": null,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "CCK: Light ON vs OFF, normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -1.8371351510738374,
+      "df": null,
+      "n": "7130 seizures, 4 mice",
+      "p": 0.06618994610353901
+    },
+    {
+      "comparison": "CCK-Cnr1: Light ON vs OFF, normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -2.7218614880622645,
+      "df": null,
+      "n": "7455 seizures, 3 mice",
+      "p": 0.006491534463551939
+    },
+    {
+      "comparison": "CCK: Cnr1 deletion vs control, light effect on normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -0.770878930671875,
+      "df": null,
+      "n": "14585 seizures, 7 mice",
+      "p": 0.4407786966843803
+    },
+    {
+      "comparison": "Dlx-Rosa: Light ON vs OFF, normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -5.5839812595408045,
+      "df": null,
+      "n": "4875 seizures, 3 mice",
+      "p": 2.3507404740313102e-08
+    },
+    {
+      "comparison": "Dlx-Cnr1: Light ON vs OFF, normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -14.252156356740624,
+      "df": null,
+      "n": "10022 seizures, 4 mice",
+      "p": 4.346497577748156e-46
+    },
+    {
+      "comparison": "Dlx: Cnr1 deletion vs control, light effect on normalized seizure duration",
+      "test": "Wald z test of a linear contrast, mixed model",
+      "statistic": "z",
+      "value": -4.201256426326431,
+      "df": null,
+      "n": "14897 seizures, 7 mice",
+      "p": 2.6543772941309186e-05
+    }
+  ],
+  "params": {
+    "motion_baseline_max": 2,
+    "dur_max": 60,
+    "cohorts": {
+      "CCK": [
+        "TriggerTable_movement_2024-04-17-0952.xlsx",
+        null,
+        []
+      ],
+      "CCK-Cnr1": [
+        "TriggerTable_movement_2025-09-29-1035_sncg_crispr.xlsx",
+        null,
+        [
+          "SM227"
+        ]
+      ],
+      "Dlx-Rosa": [
+        "TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx",
+        "Control",
+        []
+      ],
+      "Dlx-Cnr1": [
+        "TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx",
+        "CHR",
+        []
+      ]
+    }
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [],
+  "inputs": [
+    {
+      "name": "TriggerTable_movement_2024-04-17-0952",
+      "files": [
+        "TriggerTable_movement_2024-04-17-0952.feather"
+      ],
+      "description": "Trigger table",
+      "source": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis\\TriggerTable_movement_2024-04-17-0952.xlsx",
+      "rows": 14992,
+      "columns": [
+        "Unnamed: 0",
+        "Animal",
+        "Sex(m/f)",
+        "Virus(CHR/Control)",
+        "Site(bilat/left/right/control)",
+        "Prefix",
+        "Session",
+        "Channel",
+        "Trig.Time",
+        "Trig.Sample",
+        "Trig.AbsTime",
+        "Trig.ISOTime",
+        "Trig.ON",
+        "Trig.IsSeizure",
+        "Sz.Burden.AUC",
+        "Sz.Dur(s)",
+        "Sz.HF.AUC",
+        "Sz.LF.AUC",
+        "Spk.Count.Ictal",
+        "Spk.Count.IIS",
+        "Motion.AUC",
+        "Motion.Baseline",
+        "HF.Baseline",
+        "LF.Baseline"
+      ]
+    },
+    {
+      "name": "TriggerTable_movement_2025-09-29-1035_sncg_crispr",
+      "files": [
+        "TriggerTable_movement_2025-09-29-1035_sncg_crispr.feather"
+      ],
+      "description": "Trigger table",
+      "source": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis\\TriggerTable_movement_2025-09-29-1035_sncg_crispr.xlsx",
+      "rows": 25165,
+      "columns": [
+        "Unnamed: 0",
+        "Animal",
+        "Sex(m/f)",
+        "Virus(CHR/Control)",
+        "Site(bilat/left/right/control)",
+        "Prefix",
+        "Session",
+        "Channel",
+        "Trig.Time",
+        "Trig.Sample",
+        "Trig.AbsTime",
+        "Trig.ISOTime",
+        "Trig.ON",
+        "Trig.IsSeizure",
+        "Sz.Burden.AUC",
+        "Sz.Dur(s)",
+        "Sz.HF.AUC",
+        "Sz.LF.AUC",
+        "Spk.Count.Ictal",
+        "Spk.Count.IIS",
+        "Motion.AUC",
+        "Motion.Baseline",
+        "HF.Baseline",
+        "LF.Baseline"
+      ]
+    },
+    {
+      "name": "TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa",
+      "files": [
+        "TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.feather"
+      ],
+      "description": "Trigger table",
+      "source": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final\\EEG closed loop analysis\\TriggerTable_movement_2025-09-29-1003_dlx_crispr_rosa.xlsx",
+      "rows": 33758,
+      "columns": [
+        "Unnamed: 0",
+        "Animal",
+        "Sex(m/f)",
+        "Virus(CHR/Control)",
+        "Site(bilat/left/right/control)",
+        "Prefix",
+        "Session",
+        "Channel",
+        "Trig.Time",
+        "Trig.Sample",
+        "Trig.AbsTime",
+        "Trig.ISOTime",
+        "Trig.ON",
+        "Trig.IsSeizure",
+        "Sz.Burden.AUC",
+        "Sz.Dur(s)",
+        "Sz.HF.AUC",
+        "Sz.LF.AUC",
+        "Spk.Count.Ictal",
+        "Spk.Count.IIS",
+        "Motion.AUC",
+        "Motion.Baseline",
+        "HF.Baseline",
+        "LF.Baseline"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "name": "normalized_duration",
+      "files": [
+        "normalized_duration.png",
+        "normalized_duration.svg"
+      ],
+      "description": "Seizure duration after the trigger with Light OFF (grey) and ON (blue), normalized to the median Light OFF duration of the mouse: median, IQR, notch 95% CI of the median. Circles: medians of the mice. Symbols: Wald z tests of the light effect and of the CRISPR effect."
+    }
+  ],
+  "data": [
+    {
+      "name": "seizures",
+      "files": [
+        "seizures.feather"
+      ],
+      "description": "Triggers on seizures of all cohorts; Dur: seizure duration after the trigger (s), Y: Dur / median Dur of the Light OFF seizures of the mouse",
+      "rows": 29482,
+      "columns": [
+        "Cohort",
+        "Animal",
+        "Prefix",
+        "Opsin",
+        "Cnr1",
+        "Stim",
+        "Dur",
+        "Y"
+      ]
+    },
+    {
+      "name": "effects",
+      "files": [
+        "effects.feather"
+      ],
+      "description": "Per cohort: light effect (Stim) and CRISPR effect on it (Crispr) on the normalized duration, with 95% CI, z and p",
+      "rows": 4,
+      "columns": [
+        "Cohort",
+        "Model",
+        "n_seizures",
+        "n_mice",
+        "median_norm_dur_on",
+        "Stim_est",
+        "Stim_CI_low",
+        "Stim_CI_high",
+        "Stim_z",
+        "Stim_p",
+        "Crispr_est",
+        "Crispr_CI_low",
+        "Crispr_CI_high",
+        "Crispr_z",
+        "Crispr_p"
+      ]
+    },
+    {
+      "name": "mouse_medians",
+      "files": [
+        "mouse_medians.feather"
+      ],
+      "description": "Median normalized duration of each mouse by light",
+      "rows": 28,
+      "columns": [
+        "Cohort",
+        "Animal",
+        "Stim",
+        "Y"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

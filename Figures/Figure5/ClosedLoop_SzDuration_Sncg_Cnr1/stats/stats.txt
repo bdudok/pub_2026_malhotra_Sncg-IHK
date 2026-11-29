@@ -1,0 +1,5 @@
+CCK/CB1 BC stimulation, CCK/CB1 BC CB1R KO (Sncg-FlpO, fDIO-ChR, fDIO-Cas9-Cnr1)
+TriggerTable_movement_2025-09-29-1035_sncg_crispr.xlsx, Virus(CHR/Control) = CHR, excluded animals: SM227
+duration after trigger: -9.2% duration with Light ON, F(1, 7585) = 11.30, p = 0.0007774; n = 3699 OFF, 3888 ON seizures, 3 mice; random slope: False; converged: True
+  Light OFF: median 9.1 s, mean 14.4 s
+  Light ON: median 8.0 s, mean 13.9 s

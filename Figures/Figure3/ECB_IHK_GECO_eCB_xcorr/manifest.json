@@ -1,0 +1,406 @@
+{
+  "identifier": "ECB_IHK_GECO_eCB_xcorr",
+  "title": "Cross-correlation of GECO and eCB within immobility",
+  "description": "GECO (mean of the ROIs, Gaussian smoothed) correlated with eCB (mean of the ROIs) at time lags within immobility periods, in each session. z: r normalized with the r of circularly shifted eCB. Positive lag: eCB follows GECO",
+  "created": "2026-11-28T13:17:27",
+  "script": {
+    "file": "20261115_3b_ECB_IHK_xcorr_result_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3b_ECB_IHK_xcorr_result_pub.py"
+  },
+  "plot_script": {
+    "file": "20261115_3b_ECB_IHK_xcorr_result_plot.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.ECB_IHK/20261115_3b_ECB_IHK_xcorr_result_plot.py"
+  },
+  "plotted": "2026-11-28T13:17:33",
+  "steps": [],
+  "processing_steps": [
+    "20261001_1_ECB_IHK_ConstructDataset.py",
+    "20261001_1c_ECB_IHK_ConstructDataset-addSLROI.py",
+    "20261002_2_ECB_IHK_PullProc.py",
+    "20261008_1_ECB_IHK_ExcludeMice.py"
+  ],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\_Processed\\2P\\eCB-GRAB\\_SzAnalysis_final",
+    "version": 2,
+    "fingerprint": "ad447bc146398226589af6f924972e1a743820221f33aaccc8a44604d4a1300c"
+  },
+  "cache": {},
+  "n_sessions": 26,
+  "n_animals": 3,
+  "mice_error": null,
+  "upload_sessions": true,
+  "tests": [
+    {
+      "comparison": "z at sigma = 3 s, lag = 1.4 s vs chance (0)",
+      "test": "LMM (animal as random intercept, REML), intercept, df = animals - 1",
+      "statistic": "t",
+      "value": 4.521168587098622,
+      "df": 2,
+      "n": "26 sessions, 3 animals",
+      "p": 0.045601092602866815
+    }
+  ],
+  "params": {
+    "cells_tag": "LargeROIsRe",
+    "min_dur": 10,
+    "max_lag": 5,
+    "lag_step": 0.1,
+    "sigmas": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "n_shuffle": 100,
+    "alpha": 0.05,
+    "best_sigma": 3,
+    "best_lag": 1.4
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "BL6-145_2026-08-17_baseline-AE3_238",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-08-17_baseline-AE3_238",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_337",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_337",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_339",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_339",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_340",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-08-27_LFP_AE_340",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-11_LFP_AE_264",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-11_LFP_AE_264",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_400",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_400",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_401",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_401",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_402",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-22_LFP_AE_402",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-24_JZL_Baseline_277",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-24_JZL_Baseline_277",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-24_JZL_Baseline_278",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-24_JZL_Baseline_278",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-145_2026-09-29_VEH_baseline_282",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-145_2026-09-29_VEH_baseline_282",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2025-10-06_KA-baseline_126",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2025-10-06_KA-baseline_126",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2025-10-06_KA-baseline_127",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2025-10-06_KA-baseline_127",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2025-10-09_PlaceField_087",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2025-10-09_PlaceField_087",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2025-10-09_PlaceField_088",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2025-10-09_PlaceField_088",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_147",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_147",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_169",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_169",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_170",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_170",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_171",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-47_2026-01-26_placefield_171",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-14_placefield_1756",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-14_placefield_1756",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-14_placefield_1760",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-14_placefield_1760",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_148",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_148",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_149",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_149",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_150",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_150",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_151",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_151",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_152",
+      "tag": "LargeROIsRe",
+      "ch": 0
+    },
+    {
+      "prefix": "BL6-58_2026-01-27_placefield_152",
+      "tag": "LargeROIsRe",
+      "ch": 1
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "heatmap",
+      "files": [
+        "heatmap.png",
+        "heatmap.svg"
+      ],
+      "description": "Mean z across sessions (n=26)"
+    },
+    {
+      "name": "lag_sigma3",
+      "files": [
+        "lag_sigma3.png",
+        "lag_sigma3.svg"
+      ],
+      "description": "z by lag at sigma = 3 s, mean \u00b1 SEM across sessions (n=26)"
+    }
+  ],
+  "data": [
+    {
+      "name": "xcorr",
+      "files": [
+        "xcorr.feather"
+      ],
+      "description": "r and z of each session at each sigma (s) and lag (s). rShuffleMean, rShuffleSD: of the shuffles; nPeriods, ImmobileDur (s): immobility periods used",
+      "rows": 23634,
+      "columns": [
+        "Prefix",
+        "Animal",
+        "Sigma",
+        "Lag",
+        "r",
+        "z",
+        "rShuffleMean",
+        "rShuffleSD",
+        "nPeriods",
+        "ImmobileDur"
+      ]
+    },
+    {
+      "name": "best",
+      "files": [
+        "best.feather"
+      ],
+      "description": "r and z of each session at the sigma and lag where the mean z across sessions is the highest (best_sigma and best_lag in the params). pShuffle: z vs the z of the shuffles",
+      "rows": 26,
+      "columns": [
+        "Prefix",
+        "Animal",
+        "r",
+        "z",
+        "pShuffle"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "identifier": "CB1immuno_ratio_boxplot",
+  "title": "CB1 immunostaining in Rosa26 and Cnr1 CRISPR mice (ratio)",
+  "description": "Stratum pyramidale intensity divided by the mean of SO, SR1 and SR2, per confocal stack",
+  "created": "2026-11-28T13:17:39",
+  "script": {
+    "file": "20261115_1b_CRISPR_CB1immuno_ratio_boxplot_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/EXP.CRISPR_IPSP/20261115_1b_CRISPR_CB1immuno_ratio_boxplot_pub.py"
+  },
+  "plot_script": null,
+  "plotted": null,
+  "steps": [],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": null,
+  "cache": {},
+  "n_sessions": 14,
+  "n_animals": null,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "Cnr1 vs Rosa26, Ratio",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 7.092572154160564,
+      "df": 1,
+      "n": "14 stacks, 5 animals",
+      "p": 0.007740407624755753
+    },
+    {
+      "comparison": "Cnr1 vs Rosa26, LogRatio",
+      "test": "LMM (animal as random intercept), likelihood ratio test",
+      "statistic": "chi2",
+      "value": 7.30190164512797,
+      "df": 1,
+      "n": "14 stacks, 5 animals",
+      "p": 0.00688816701718588
+    }
+  ],
+  "params": {
+    "feature": "Ratio",
+    "input": "CB1_quantification_long.feather"
+  },
+  "nwb_path": null,
+  "shared": false,
+  "session_log": [],
+  "inputs": [
+    {
+      "name": "stacks",
+      "files": [
+        "stacks.feather"
+      ],
+      "description": "CB1 quantification, one row per confocal stack",
+      "source": "D:\\Shares\\Data\\_Processed\\Confocal\\CRISPR-IPSP\\For CB1 quantification\\CB1_quantification_long.feather",
+      "rows": 14,
+      "columns": [
+        "CRISPR",
+        "Animal",
+        "Stack",
+        "StackID",
+        "SP",
+        "SO",
+        "SR1",
+        "SR2",
+        "Baseline",
+        "Subtracted"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "name": "boxplot",
+      "files": [
+        "boxplot.png",
+        "boxplot.svg"
+      ],
+      "description": "Left: linear axis; right: log axis. Box: stacks; dots: stacks; red x: animal means"
+    }
+  ],
+  "data": [
+    {
+      "name": "stacks",
+      "files": [
+        "stacks.feather"
+      ],
+      "description": "Intensity per confocal stack",
+      "rows": 14,
+      "columns": [
+        "CRISPR",
+        "Animal",
+        "Stack",
+        "StackID",
+        "SP",
+        "SO",
+        "SR1",
+        "SR2",
+        "Baseline",
+        "Subtracted",
+        "Ratio",
+        "LogRatio"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "boxplot_stats",
+      "files": [
+        "boxplot_stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

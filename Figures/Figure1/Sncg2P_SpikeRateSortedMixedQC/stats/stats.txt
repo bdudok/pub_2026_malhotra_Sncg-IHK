@@ -1,0 +1,9 @@
+CCK/CB1 BC: slope vs spike rate -0.087 ± 0.054 (mean ± SEM over sessions), n = 23 sessions, 6 mice
+    vs 0: mixed model slope -0.104 ± 0.108, mouse variance 0.059; z = -0.97, p = 0.33
+    vs unity (-1): mixed model slope -0.104 ± 0.108, mouse variance 0.059; z = 8.32, p = 9e-17
+PC: slope vs spike rate 0.337 ± 0.032 (mean ± SEM over sessions), n = 17 sessions, 3 mice
+    vs 0: mixed model slope 0.300 ± 0.069, mouse variance 0.012; z = 4.38, p = 1.2e-05
+    vs unity (+1): mixed model slope 0.300 ± 0.069, mouse variance 0.012; z = -10.21, p = 1.8e-24
+PV IN: slope vs spike rate 0.507 ± 0.095 (mean ± SEM over sessions), n = 6 sessions, 3 mice
+    vs 0: mixed model slope 0.510 ± 0.102, mouse variance 0.0027; z = 5.00, p = 5.8e-07
+    vs unity (+1): mixed model slope 0.510 ± 0.102, mouse variance 0.0027; z = -4.80, p = 1.6e-06

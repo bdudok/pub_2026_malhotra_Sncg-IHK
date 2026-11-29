@@ -1,0 +1,41 @@
+n = 26 sessions, 3 animals
+Maximum of the mean z across sessions: sigma = 3 s, lag = 1.4 s
+
+Correlation of the sessions at this sigma and lag
+r: mean +- SD = 0.257 +- 0.1987 (sample SD), median 0.2511
+z: mean +- SD = 2.934 +- 1.932 (sample SD), median 2.939
+Sessions with pShuffle < 0.05: 22 of 26 (lowest possible pShuffle: 0.009901)
+
+Linear mixed model (statsmodels MixedLM, REML): z ~ 1 + (1 | Animal); H0: intercept = 0
+Converged: True
+Intercept: 3.071 +- 0.6792 (SE)
+t(2) = 4.521, p = 0.0456 (two-sided, df = animals - 1), n = 26 sessions, 3 animals
+
+Per session
+                             Prefix  Animal         r         z  pShuffle
+BL6-145_2026-08-17_baseline-AE3_238 BL6-145  0.072531  1.870097  0.039604
+      BL6-145_2026-08-27_LFP_AE_337 BL6-145 -0.127442 -3.089483  0.990099
+      BL6-145_2026-08-27_LFP_AE_339 BL6-145  0.244213  2.093157  0.039604
+      BL6-145_2026-08-27_LFP_AE_340 BL6-145  0.384563  3.129019  0.009901
+      BL6-145_2026-09-11_LFP_AE_264 BL6-145  0.057869  2.345239  0.029703
+      BL6-145_2026-09-22_LFP_AE_400 BL6-145  0.056903  1.317918  0.099010
+      BL6-145_2026-09-22_LFP_AE_401 BL6-145  0.084238  1.760439  0.039604
+      BL6-145_2026-09-22_LFP_AE_402 BL6-145  0.023855  0.520740  0.267327
+BL6-145_2026-09-24_JZL_Baseline_277 BL6-145  0.082681  2.748299  0.009901
+BL6-145_2026-09-24_JZL_Baseline_278 BL6-145  0.187041  4.377914  0.009901
+BL6-145_2026-09-29_VEH_baseline_282 BL6-145  0.086774  2.705857  0.009901
+  BL6-47_2025-10-06_KA-baseline_126  BL6-47  0.461005  1.851778  0.029703
+  BL6-47_2025-10-06_KA-baseline_127  BL6-47  0.598629  2.563819  0.009901
+   BL6-47_2025-10-09_PlaceField_087  BL6-47  0.342076  3.812599  0.009901
+   BL6-47_2025-10-09_PlaceField_088  BL6-47  0.470924  4.067352  0.009901
+   BL6-47_2026-01-26_placefield_147  BL6-47  0.330898  3.539959  0.009901
+   BL6-47_2026-01-26_placefield_169  BL6-47  0.622874  6.160006  0.009901
+   BL6-47_2026-01-26_placefield_170  BL6-47  0.142211  1.802861  0.029703
+   BL6-47_2026-01-26_placefield_171  BL6-47  0.530566  5.850426  0.009901
+  BL6-58_2026-01-14_placefield_1756  BL6-58  0.487465  5.783494  0.009901
+  BL6-58_2026-01-14_placefield_1760  BL6-58  0.431168  3.309607  0.019802
+   BL6-58_2026-01-27_placefield_148  BL6-58  0.236705  4.490475  0.009901
+   BL6-58_2026-01-27_placefield_149  BL6-58  0.278205  3.349002  0.009901
+   BL6-58_2026-01-27_placefield_150  BL6-58  0.275412  4.715739  0.009901
+   BL6-58_2026-01-27_placefield_151  BL6-58  0.063344  1.068423  0.128713
+   BL6-58_2026-01-27_placefield_152  BL6-58  0.258045  4.131569  0.009901

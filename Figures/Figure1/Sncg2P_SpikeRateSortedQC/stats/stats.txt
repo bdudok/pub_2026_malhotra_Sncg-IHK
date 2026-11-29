@@ -1,0 +1,28 @@
+Sncg-IHK_308_572 (dual): 4 Sncg, 1850 Other; 493 s not running of 598 s
+Sncg-IHK_308_621 (dual): 2 Sncg, 2133 Other; 523 s not running of 607 s
+Sncg-IHK_308_622 (dual): 2 Sncg, 2556 Other; 541 s not running of 597 s
+sncg_466_733 (dual): 2 Sncg, 1000 Other; 455 s not running of 596 s
+sncg_466_734 (dual): 3 Sncg, 1020 Other; 440 s not running of 599 s
+sncg_466_741 (dual): 1 Sncg, 1222 Other; 514 s not running of 595 s
+sncg_466_750 (dual): 3 Sncg, 858 Other; 460 s not running of 597 s
+sncg_466_751 (dual): 1 Sncg, 871 Other; 457 s not running of 625 s
+sncg_466_761 (dual): 1 Sncg, 1075 Other; 457 s not running of 603 s
+sncg_466_980 (dual): 2 Sncg, 880 Other; 785 s not running of 1191 s
+sncg_466_981 (dual): 1 Sncg, 762 Other; 991 s not running of 1191 s
+sncg_466_990 (dual): 1 Sncg, 330 Other; 939 s not running of 1187 s
+sncg_472_590 (dual): 1 Sncg, 1148 Other; 518 s not running of 609 s
+sncg_472_591 (dual): 1 Sncg, 941 Other; 509 s not running of 596 s
+sncg_472_621 (dual): 2 Sncg, 1053 Other; 390 s not running of 609 s
+sncg_472_771 (dual): 2 Sncg, 1319 Other; 1142 s not running of 1308 s
+sncg_472_781 (dual): 2 Sncg, 1570 Other; 1050 s not running of 1272 s
+Sncg-IHK_347_401 (pv): 1 Sncg, 11 PV; 607 s not running of 633 s
+Sncg-IHK_347_462 (pv): 2 Sncg, 17 PV; 524 s not running of 603 s
+Sncg-IHK_354_390 (pv): 1 Sncg, 1 PV; 435 s not running of 684 s
+Sncg-IHK_354_391 (pv): 1 Sncg, 2 PV; 456 s not running of 620 s
+Sncg-IHK_354_393 (pv): 1 Sncg, 6 PV; 510 s not running of 590 s
+Sncg-IHK_355_391 (pv): 1 Sncg, 10 PV; 507 s not running of 652 s
+
+23 sessions, 6 mice
+CCK/CB1 BC: Pearson R of mean curves vs spike rate = -0.68 (descriptive); per-session Spearman r = -0.27 ± 0.13 (mean ± SEM, 23 sessions); one-sample t-test of mouse mean Fisher z vs 0: t(5) = -1.24, p = 0.27, n = 6 mice
+PC: Pearson R of mean curves vs spike rate = 0.98 (descriptive); per-session Spearman r = 0.52 ± 0.05 (mean ± SEM, 17 sessions); one-sample t-test of mouse mean Fisher z vs 0: t(2) = 5.70, p = 0.029, n = 3 mice
+PV IN: Pearson R of mean curves vs spike rate = 0.99 (descriptive); per-session Spearman r = 0.55 ± 0.16 (mean ± SEM, 6 sessions); one-sample t-test of mouse mean Fisher z vs 0: t(2) = 3.50, p = 0.073, n = 3 mice

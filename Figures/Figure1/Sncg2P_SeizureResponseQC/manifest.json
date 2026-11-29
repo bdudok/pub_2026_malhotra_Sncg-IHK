@@ -1,0 +1,432 @@
+{
+  "identifier": "Sncg2P_SeizureResponseQC",
+  "title": "Seizure response of CCK/CB1 BCs, PCs and PV INs, screened CCK cells (two-photon imaging, from NWB files)",
+  "description": "Change of DF/F from before the seizure to the last quarter of the seizure, mean of each session; CCK cells of the cell screen; mixed model with mouse as random effect",
+  "created": "2026-11-28T13:02:53",
+  "script": {
+    "file": "20261120_3_Sncg2P_SeizureResponseQC_pub.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_3_Sncg2P_SeizureResponseQC_pub.py"
+  },
+  "plot_script": {
+    "file": "20261120_3_Sncg2P_SeizureResponseQC_plot.py",
+    "repo": "2p_code",
+    "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+    "dirty": false,
+    "path": "_LNCM_Analysis/PR.ECBSeizure/sncg_2p_seizure/QC_cells/20261120_3_Sncg2P_SeizureResponseQC_plot.py"
+  },
+  "plotted": "2026-11-28T13:02:58",
+  "steps": [],
+  "processing_steps": [],
+  "library": {
+    "repo": "LNCM-lib",
+    "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+    "dirty": false,
+    "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+  },
+  "python": "3.11.17",
+  "dataset": {
+    "project_folder": "D:\\Shares\\Data\\old_2P\\Sncg-IHK\\_EXP.SncgFig1_SeizureResponses",
+    "version": 2,
+    "fingerprint": "daafb9f4847d4ac103c5354db3c3f73588f149432f29a1e4db6cd0f5f413f2f1"
+  },
+  "cache": {
+    "responses": {
+      "computed": "2026-11-28T13:02:52",
+      "dict": false,
+      "items": {
+        "responses": "responses.feather"
+      },
+      "descriptions": {
+        "responses": "szResp (DF/F) of each cell and seizure"
+      },
+      "script": {
+        "repo": "2p_code",
+        "commit": "cab5296391f87b332a75fcf3424eb7f300659181",
+        "dirty": false
+      },
+      "library": {
+        "repo": "LNCM-lib",
+        "commit": "d33f96759add57f054dd98241379c36c87ca1f8c",
+        "dirty": false,
+        "uv_lock_sha256": "36180b74d075c6a738d0d7deb12a7c21e6dd6ef0d0c498c529a535fe2129b668"
+      }
+    }
+  },
+  "n_sessions": 23,
+  "n_animals": 6,
+  "mice_error": null,
+  "upload_sessions": false,
+  "tests": [
+    {
+      "comparison": "CCK/CB1 BC: seizure response vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+      "statistic": "z",
+      "value": -1.9409174620164362,
+      "df": null,
+      "n": "23 sessions, 6 mice",
+      "p": 0.052268289596437326
+    },
+    {
+      "comparison": "PC: seizure response vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+      "statistic": "z",
+      "value": 2.0713950079463337,
+      "df": null,
+      "n": "17 sessions, 3 mice",
+      "p": 0.038321897035777125
+    },
+    {
+      "comparison": "PV IN: seizure response vs 0",
+      "test": "linear mixed model, random intercept per mouse, Wald test vs 0",
+      "statistic": "z",
+      "value": 4.21400140961069,
+      "df": null,
+      "n": "6 sessions, 3 mice",
+      "p": 2.508857177618622e-05
+    },
+    {
+      "comparison": "PC vs CCK/CB1 BC: seizure response (paired by session)",
+      "test": "linear mixed model on the per session difference, random intercept per mouse, Wald test vs 0",
+      "statistic": "z",
+      "value": 2.016487158203619,
+      "df": null,
+      "n": "17 sessions, 3 mice",
+      "p": 0.04374905972398514
+    },
+    {
+      "comparison": "PV IN vs CCK/CB1 BC: seizure response (paired by session)",
+      "test": "linear mixed model on the per session difference, random intercept per mouse, Wald test vs 0",
+      "statistic": "z",
+      "value": 2.0339066219875366,
+      "df": null,
+      "n": "6 sessions, 3 mice",
+      "p": 0.041961011180703736
+    }
+  ],
+  "params": {
+    "lfp_ch": 1,
+    "pre_frames": 45,
+    "alt_tag": "QC"
+  },
+  "nwb_path": "D:\\Shares\\Data\\Publication_DataSharing\\2024-Sncg-IHK\\Calcium imaging",
+  "shared": false,
+  "session_log": [
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_572",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_621",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_308_622",
+      "tag": "ALL",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_733",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_734",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_741",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_750",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_751",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_761",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_980",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_981",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_466_990",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_590",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_591",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_621",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_771",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "sncg_472_781",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_401",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_347_462",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_390",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_391",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_354_393",
+      "tag": "R",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "G",
+      "lfp_ch": 1
+    },
+    {
+      "prefix": "Sncg-IHK_355_391",
+      "tag": "R",
+      "lfp_ch": 1
+    }
+  ],
+  "inputs": [],
+  "figures": [
+    {
+      "name": "seizure_response",
+      "files": [
+        "seizure_response.png",
+        "seizure_response.svg"
+      ],
+      "description": "Seizure response of the sessions by cell type: median, IQR, whiskers 1.5 IQR. Grey: mean of each mouse, lines join the cell types imaged together. Brackets: CCK/CB1 BC vs PC or PV IN, paired within the sessions where both were imaged (mixed model on the difference)"
+    }
+  ],
+  "data": [
+    {
+      "name": "responses",
+      "files": [
+        "responses.feather"
+      ],
+      "description": "szResp (DF/F) of each cell and seizure",
+      "rows": 129307,
+      "columns": [
+        "Dataset",
+        "Animal",
+        "Prefix",
+        "Event",
+        "CellType",
+        "Cell",
+        "szResp"
+      ]
+    },
+    {
+      "name": "session_means",
+      "files": [
+        "session_means.feather"
+      ],
+      "description": "Mean seizure response of each session by cell type (DF/F %), with the number of seizures and cells",
+      "rows": 46,
+      "columns": [
+        "CellType",
+        "Dataset",
+        "Animal",
+        "Prefix",
+        "szResp_percent",
+        "n_seizures",
+        "n_cells"
+      ]
+    },
+    {
+      "name": "mouse_means",
+      "files": [
+        "mouse_means.feather"
+      ],
+      "description": "Mean seizure response of each mouse by cell type (DF/F %)",
+      "rows": 6,
+      "columns": [
+        "Animal",
+        "Other",
+        "PV",
+        "Sncg"
+      ]
+    },
+    {
+      "name": "paired_tests",
+      "files": [
+        "paired_tests.feather"
+      ],
+      "description": "CCK/CB1 BC vs PC and vs PV IN, paired by session: z and p of the mixed model on the difference",
+      "rows": 2,
+      "columns": [
+        "CellType",
+        "Reference",
+        "z",
+        "p"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "stats",
+      "files": [
+        "stats.txt"
+      ],
+      "description": null
+    }
+  ]
+}

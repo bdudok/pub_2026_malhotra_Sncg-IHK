@@ -1,0 +1,458 @@
+import cv2
+import time
+import numpy
+from collections import namedtuple
+# for specific panels:
+from scipy.signal import decimate, resample
+from Proc2P.Analysis.ImagingSession import ImagingSession
+from Proc2P.Analysis.LoadPolys import LoadImage
+from Proc2P.Analysis.LoadPolys import Source as imgSource
+from Video.LoadAvi import LoadAvi
+
+'''This class is used to export videos of multimodal recordings.
+The general idea is that we define "panels": each occupies an area of the video, and has it's own display logic.
+panels include: 2P microscope image, video of the mouse, ephys traces, or DF/F traces.
+The main window has a time slider, and a Clock object that advances the slider regularly. At each update, each panel's
+update method is called.
+When constructing the video, init each Panel subclass, (defining their sizes and positions), and then init the movie 
+using the list of panels.
+Updating the Panel classes is work in progress.
+In the previous (Scanbox) implementation the slider units were frames / refresh * fps
+In LNCM implementation, the slider is time in seconds.
+Expect that every Panel's init and update functions need to be modified and tested.
+Currently tested:  Panel_MouseCam, Sliding_LFP, Movie, Clock, Panel_2PMovie
+'''
+
+
+class Movie:
+    def __init__(self, panels, refresh_rate, trig, slider=0, session=None, tag=None, add_sliders=(), title='Movie',
+                 start=0, render=None, output_filename=None, cell=-1, testing=False, timetoframe_mode='precise',
+                 vres=(1280, 720), playback_speed=1, codec='avc1'):
+        '''
+        Create the main movie window using the list of panels.
+        :param panels: a list of initialized Panel classes
+        :param refresh_rate: the refresh rate of the rendered movie
+        :param trig: Connection object from multiprocessing.Pipe (for playback)
+        :param slider: max value of time slider (unit:seconds)
+        :param session: pass (path, prefix), an ImagingSession instance will be initialized in this process.
+        :param tag: ROI tag of for ImagingSession
+        :param add_sliders: list of additional sliders (cell)
+        :param title: window title
+        :param start: where playback will start (sec)
+        :param render: if True, render each frame between start and stop and save to file. otherwise, interactive
+        :param output_filename: '.mp4' or '.avi', see codec.
+        :param cell: to set the cell index (ImagingSession)
+        :param testing: if True, does not start playback after init.
+        :param timetoframe_mode: if 'precise', uses ImagingSession.timetoframe. if 'fps',
+         uses 2P fps. suitable for 20 Hz Ca imaging.
+        :param vres: resolution of the output (whether on screen or in file)
+        :param playback_speed: default is 1: real time. can speed up or slow down the step size by this factor
+        :param codec: avc1 (filename .mp4) is good for presentations. DIVX (filename .avi) is also good for local files to play with VLC.
+        '''
+        if not render:
+            render = None
+        self.sliders_enabled = False
+        self.playback_speed = playback_speed
+        self.refresh_rate = refresh_rate
+        self.panels = panels
+        self.title = title
+        self.video_frame = 0  # this refers to rendered frame
+        self.cell = cell
+        self.time = 0.0  # this is the real recording time relative to start (ImagingSession RelativeTime)
+        self.previous_frame_lookup = None
+        self.timetoframe_mode = timetoframe_mode
+        self.tag = tag
+        self.sliderfunctions = {'Cell': self.onCellChange}
+        if slider > 0:
+            self.maxtime = slider
+            self.slider = True
+        else:
+            self.maxtime = 0
+            self.slider = False
+        self.slider_moved = False
+        h, w = 0, 0
+        if session is not None:
+            path, prefix = session
+            self.session = ImagingSession(path, prefix, tag=tag)  # we will use this to get conversions
+            # from time -> to frame, sample, video frame, etc
+            self.fps_precision = 0.5 / self.session.fps
+        for p in panels:
+            p.set_parent(self)
+            if p.need_session:
+                p.set_session(self.session)
+            p.nonpickle_init()
+            w = max(w, p.x + p.w)  # size is determined by assembling panels.
+            h = max(h, p.y + p.h)
+        self.img = numpy.zeros((h, w, 3), dtype=numpy.uint8)  # container for the displayed image (RGB)
+        self.draw()
+        if self.slider:
+            cv2.createTrackbar('Time', self.title, 0, self.maxtime, self.tbonChange)
+        for s in add_sliders:
+            cv2.createTrackbar(s.name, self.title, 0, s.range, self.sliderfunctions[s.name])
+        cv2.setMouseCallback(self.title, self.mouse)
+        cv2.setTrackbarPos('Time', self.title, start)
+        self.kill = False
+
+        # start timer to call update
+        if not testing and render is None:
+            self.sliders_enabled = True
+            for _ in iter(trig.recv, None):
+                cv2.waitKey(10)
+                if cv2.getWindowProperty(self.title, 0) < 0:
+                    self.kill = True
+                    break
+                self.tick()
+
+        # or render all frames in file:
+        if render is not None:
+            self.sliders_enabled = False
+            vrate = self.refresh_rate
+            start, stop = render
+            if output_filename is None:
+                output_filename = prefix + '_movie.mp4'
+            fourcc = cv2.VideoWriter_fourcc(*codec)
+            out = cv2.VideoWriter(output_filename, fourcc, vrate, vres)
+            prog = 0
+            self.time = start
+            while self.time < stop:
+                if prog > refresh_rate:
+                    cv2.waitKey(3)  # to allow rendering occasional frames while exporting
+                    prog = 0
+                prog += 1
+                self.tick()
+                out.write(cv2.resize(self.img, vres))
+            out.release()
+            self.kill = True
+            print('Movie saved:', output_filename)
+            self.tick()
+
+    def tick(self):
+        '''Called every time by the Clock (for screen refresh). how much time will advance depends on playback speed'''
+        if not self.kill:
+            self.time += self.playback_speed / self.refresh_rate
+            for p in self.panels:
+                p.update(self.time, self.slider_moved, self.cell)
+            self.draw()
+            self.slider_moved = False
+        else:
+            cv2.destroyAllWindows()
+            del self
+
+    def get_2p_frame(self):
+        '''which 2P frame belongs to the current time'''
+        if self.previous_frame_lookup is None or abs(self.time - self.previous_frame_lookup) > self.fps_precision:
+            if self.timetoframe_mode == 'precise':
+                self.current_2P_frame = self.session.timetoframe(self.time)
+            elif self.timetoframe_mode == 'fps':
+                self.current_2P_frame = int(self.time * self.session.fps)
+            self.previous_frame_lookup = self.time
+        return self.current_2P_frame
+
+    def tbonChange(self, v):
+        if self.sliders_enabled:
+            t = cv2.getTrackbarPos('Time', self.title)
+            if int(t) != int(self.time):
+                self.time = t
+                self.slider_moved = True
+
+    def onCellChange(self, v):
+        self.cell = cv2.getTrackbarPos('Cell', self.title) - 1
+        self.slider_moved = True
+
+    def put_cell(self, cell):
+        self.cell = cell
+        cv2.setTrackbarPos('Cell', self.title, cell + 1)
+
+    def mouse(self, event, x, y, flags, param):
+        if event == cv2.EVENT_LBUTTONUP:
+            self.pick(x, y)
+
+    def pick(self, x, y):
+        '''can get click coords from the movie window - used for selecting cells by clicking on them'''
+        for p in self.panels:
+            if p.x < x < p.x + p.w and p.y < y < p.y + p.h:
+                p.put_pick(x - p.x, y - p.y)
+
+    def draw(self):
+        for p in self.panels:
+            if p.updated:
+                self.img[p.y: p.y + p.h, p.x: p.x + p.w] = p.draw()
+        # cv2.waitKey(10)
+        cv2.imshow(self.title, self.img)
+        cv2.setTrackbarPos('Time', self.title, int(self.time))
+
+
+class Clock:
+    def __init__(self, conn, refresh_rate):
+        self.conn = conn
+        self.td = 1.0 / refresh_rate
+        while True:
+            time.sleep(self.td)
+            self.conn.send(True)
+
+
+class Panel:
+    '''subclasses should be created. a draw and an update has to be defined.
+    draw returns the pixel data. update does whatever necessary inside when time updates.
+    Every panel instance should be initialized in the main program, before passing it to Movie.
+    NB Movie is in a spearate process and everything passed to it will be pickled.
+    So only do picklable, low-IO stuff in panel's init. Anything high IO should go to its nonpickle_init,
+    which will be called by the Movie process after everything's set up and right before playback starts.
+    '''
+
+    def __init__(self, p):
+        '''p is the panel size and position within the movie: (x0, y0, w, h)'''
+        self.p = p
+        self.x, self.y = p[0], p[1]
+        self.w, self.h = p[2], p[3]
+        self.im = numpy.zeros((self.h, self.w, 3), dtype=numpy.uint8)
+        self.updated = False
+        self.time = 0
+        self.need_session = False
+        self.session = None
+        self.slider_moved = False
+        self.cell = -1
+        self.pick = None
+        self.parent = None
+
+    def set_session(self, session):
+        '''this is called by the parent if need_session is set. done before calling nonpickle_init.'''
+        self.session = session
+
+    def set_parent(self, parent):
+        self.parent = parent
+
+    def update(self, time, slider, cell):
+        self.cell = cell
+        self.time = time
+        self.slider_moved = slider
+        self.run_update()
+
+    def run_update(self):
+        pass
+
+    def nonpickle_init(self):
+        '''this is called by the parent movie after setting the Session attribute. can use ImagingSession stuff.'''
+        pass
+
+    def put_pick(self, x, y):
+        self.pick = (x, y)
+
+    def draw(self):
+        self.updated = False
+        return self.im
+
+
+class TestPanel(Panel):
+    def draw(self):
+        self.updated = False
+        im = numpy.copy(self.im)
+        cv2.putText(im, str(self.frame), (int(self.h * 0.5), int(self.w * 0.5)),
+                    fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=2, color=(255, 255, 255))
+        return im
+
+
+class Panel_2PMovie(Panel):
+    def __init__(self, x, y, procpath, prefix, trim_x=0, trim_y=0, crop=None, available_space=None, scale=1,
+                 img_source=imgSource.S2P, gamma=2.2, brightness=2,
+                 smoothing=1, channel=('Ch2', 'Ch1'),
+                 print_frame=False, print_time=False, time_offset=0, print_offset=10):
+        self.img = LoadImage(procpath, prefix, img_source)
+        h, w = self.img.info['sz']
+        if crop is None:
+            p = (x, y, int((w - 2 * trim_x) * scale), int((h - 2 * trim_y) * scale))
+        else:
+            assert available_space is not None
+            p = available_space
+            crop_w = abs(crop[1] - crop[0])
+            crop_h = abs(crop[3] - crop[2])
+            scale = min(p[2] / crop_w, p[3] / crop_h)
+            p = (x, y, int(crop_w * scale) + 1, int(crop_h * scale) + 1)
+        super().__init__(p)
+        # print(f'Movie size: {(h, w)}, p: {p}')
+        self.crop = crop
+        self.channels = channel
+        self.need_session = False  # but parent needs session
+        self.movie_frame = 0  # frame in the input video file
+        self.time_offset = time_offset
+        self.gamma = gamma
+        self.brightness = brightness
+        self.print_frame = print_frame
+        self.print_time = print_time
+        self.print_offset = print_offset
+        self.smoothing = smoothing
+        # for picklability:
+        self.handle = (procpath, prefix)
+        self.img = None
+        self.trim_x = trim_x
+        self.trim_y = trim_y
+        self.scale = scale
+        self.img_source = img_source
+
+    def nonpickle_init(self):
+        assert hasattr(self.parent, 'session')
+        self.img = LoadImage(*self.handle, self.img_source)
+
+    def run_update(self):
+        next_frame = self.parent.get_2p_frame()
+        if next_frame != self.movie_frame:
+            self.movie_frame = next_frame
+            for chi, ch in enumerate(self.channels):
+                if ch is None:
+                    self.im[..., chi] = 0
+                    continue
+                fdat = self.img.get_frame(next_frame, ch=ch)
+                if self.smoothing > 1:
+                    fdat = numpy.copy(fdat)
+                    i0 = max(0, int(next_frame - self.smoothing))
+                    for i in range(i0, i0+self.smoothing-1):
+                        fdat += self.img.get_frame(i, ch=ch)
+                    fdat = fdat / float(self.smoothing)
+
+                fdat = (self.brightness * (fdat / self.img.imdat.bitdepth)) ** (1.0 / self.gamma)
+                fdat = numpy.clip(fdat * 255, 0, 255)
+                if self.crop is None:
+                    im_data = fdat[self.trim_x:fdat.shape[0] - self.trim_x, self.trim_y:fdat.shape[1] - self.trim_y]
+                else:
+                    im_data = fdat[self.crop[0]:self.crop[1], self.crop[2]:self.crop[3]]
+                if not self.scale == 1:
+                    im_data = cv2.resize(im_data, (0, 0), fx=self.scale, fy=self.scale)
+                xmax = min(self.im.shape[0], im_data.shape[0])
+                ymax = min(self.im.shape[1], im_data.shape[1])
+                self.im[:xmax, :ymax, chi] = im_data[:xmax, :ymax]
+            if self.print_frame:
+                cv2.putText(self.im, str(next_frame), (2, 22 + self.print_offset),
+                            fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=1, color=(250, 255, 250))
+            if self.print_time:
+                t = next_frame / self.parent.session.fps
+                if t >= self.time_offset:
+                    mins, sec = divmod(t - self.time_offset, 60)
+                    ttext = f'{int(mins)}:{int(sec):02}'
+                else:
+                    mins, sec = divmod(self.time_offset - t, 60)
+                    ttext = f'-{int(mins)}:{int(sec):02}'
+                cv2.putText(self.im, ttext, (2, 22 + 22 * self.print_frame + self.print_offset),
+                            fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=1, color=(250, 255, 250))
+            # if self.title is not None:
+            #     cv2.putText(self.im, self.title, (2, self.title_pos),
+            #                 fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=1, color=(250, 255, 250))
+            self.updated = True
+
+
+class Panel_MouseCam(Panel):
+    def __init__(self, x, y, cam_file, gamma=2.2, scale=1,
+                 trim_x=0, trim_y=0, crop=None, available_space=None):
+        cam = LoadAvi(cam_file)
+        h = cam.h
+        w = cam.w
+        if crop is None:
+            p = (x, y, int((w - 2 * trim_x) * scale), int((h - 2 * trim_y) * scale))
+        else:
+            p = available_space
+            crop_w = abs(crop[1] - crop[0])
+            crop_h = abs(crop[3] - crop[2])
+            scale = min(p[2] / crop_w, p[3] / crop_h)
+            p = (x, y, int(crop_w * scale) + 1, int(crop_h * scale) + 1)
+        super().__init__(p)
+        self.crop = crop
+        self.cam_file = cam_file
+        self.need_session = False  # but parent needs session
+        self.movie_frame = 0  # frame in the input video file
+        self.gamma = numpy.array([((i / 255.0) ** (1.0 / gamma)) * 255 for i in numpy.arange(0, 256)]).astype('uint8')
+        # for picklability:
+        self.cam = None
+        self.trim_x = trim_x
+        self.trim_y = trim_y
+        self.scale = scale
+
+    def nonpickle_init(self):
+        self.cam = LoadAvi(self.cam_file)
+        assert hasattr(self.parent, 'session')
+        self.syncframes = self.parent.session.ca.sync.load('cam')
+
+    def run_update(self):
+        # if time_to_frame is slow, we can 1) do it in parent once per update, 2) unless necessary to avoid, use time/fps
+        next_frame = self.syncframes[self.parent.get_2p_frame()]
+
+        if next_frame != self.movie_frame:
+            self.movie_frame = next_frame
+            fdat = self.cam[next_frame]
+            if self.crop is None:
+                im_data = fdat[self.trim_x:fdat.shape[0] - self.trim_x, self.trim_y:fdat.shape[1] - self.trim_y]
+            else:
+                im_data = self.cam[next_frame][self.crop[0]:self.crop[1], self.crop[2]:self.crop[3]]
+            id = cv2.LUT(im_data, self.gamma)
+            if not self.scale == 1:
+                id = cv2.resize(id, (0, 0), fx=self.scale, fy=self.scale)
+            for i in range(3):
+                xmax = min(self.im.shape[0], id.shape[0])
+                ymax = min(self.im.shape[1], id.shape[1])
+                self.im[:xmax, :ymax, i] = id[:xmax, :ymax]
+            self.updated = True
+
+
+class Sliding_LFP(Panel):
+    '''This doesn't update every second but shows a resampled lfp that is continous bw duration'''
+
+    def __init__(self, p, length=30, title=None, color=None):
+        super().__init__(p)
+        self.pts = []
+        self.length = length
+        self.title = title
+        if color is None:
+            color = (112, 195, 237)
+        self.color = color
+        self.nyquistrate = 2.7
+
+        # for picklability:
+        self.trace = None
+        self.ephysframes = None
+        self.resampling_factor = None
+        self.plot_y = None
+
+    def nonpickle_init(self):
+        self.samplerate = self.parent.session.si.info['fs']
+
+        # downsample the entire trace at the start.
+        trace = numpy.copy(self.parent.session.ephys.trace)
+        nsamples = len(trace)
+        trace -= trace.mean()
+        trace /= numpy.percentile(numpy.absolute(trace), 99) * 1.5
+        width = self.p[2]
+        session_duration = len(trace) / self.samplerate
+        session_pixels = round((session_duration / (2 * self.length)) * width * self.nyquistrate)
+        factor = len(trace) / session_pixels
+        while factor > 10:
+            trace = decimate(trace, 10)
+            factor = len(trace) / session_pixels
+        trace = resample(trace, session_pixels)
+        self.plot_y = trace
+        self.resampling_factor = nsamples / len(trace)
+        self.halfscreen = int(self.length * self.samplerate / self.resampling_factor)
+
+    def run_update(self):
+        sample = self.parent.session.frametosample(self.parent.get_2p_frame()) / self.resampling_factor
+        t0 = int(max(0, sample - self.halfscreen))
+        t1 = int(min(sample + self.halfscreen, len(self.plot_y)))
+
+        h = int(self.p[3] / 2)
+        width = self.p[2]
+        xmin = width / 2 - (sample - t0) / self.nyquistrate
+        xmax = width / 2 + (t1 - sample) / self.nyquistrate
+        x = numpy.linspace(xmin, xmax, t1 - t0)
+        self.im = numpy.ones((2 * h, width, 3), dtype=numpy.uint8) * 255
+        self.im[:, width // 2, :] = 0
+        y = self.plot_y[t0:t1] * h + h
+        self.pts = numpy.vstack((x, y)).astype('int32').T
+        cv2.polylines(self.im, [self.pts], isClosed=False, color=self.color, lineType=8)
+        if self.title is not None:
+            cv2.putText(self.im, self.title, (0, 20),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=0.8, color=self.color)
+        self.updated = True
+
+
+Slider = namedtuple('Slider', ['name', 'range'])
+# range can be number, or use 'ncells' to fill with value during init
+# make sure to define an onchange function for the name. Available: 'Cell'
+
+# First, init all the Panel classes, then call movie with the list of panels

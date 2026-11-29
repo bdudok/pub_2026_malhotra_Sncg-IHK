@@ -1,0 +1,5 @@
+CCK/CB1 BC: mean -16.49% (median -22.59%); mixed model estimate -14.26 ± 7.35%, mouse variance 2.8e+02; z = -1.94, p = 0.05227; n = 23 sessions, 6 mice, 38 cells
+PC: mean +6.15% (median +6.66%); mixed model estimate +4.88 ± 2.35%, mouse variance 16; z = 2.07, p = 0.03832; n = 17 sessions, 3 mice, 20588 cells
+PV IN: mean +24.89% (median +23.39%); mixed model estimate +24.89 ± 5.91%, mouse variance 0.00038; z = 4.21, p = 2.509e-05; n = 6 sessions, 3 mice, 47 cells
+PC minus CCK/CB1 BC (same sessions): mean +27.28%; mixed model estimate +24.05 ± 11.93%, mouse variance 4.1e+02; z = 2.02, p = 0.04375; n = 17 sessions, 3 mice
+PV IN minus CCK/CB1 BC (same sessions): mean +28.25%; mixed model estimate +29.25 ± 14.38%, mouse variance 92; z = 2.03, p = 0.04196; n = 6 sessions, 3 mice
