@@ -1,5 +1,7 @@
-# pub_2026_malhotra_Sncg-IHK
-Code for the Malhotra et al 2026 paper "Targeted cannabinoid receptor deletion reveals an untapped inhibitory reserve for seizure control"
+Code and source data for the Malhotra et al 2026 paper "Targeted cannabinoid receptor knockdown enhances the efficacy of GABAergic inhibition for closed-loop optogenetic seizure control"
+
+Also available: [10.5281/zenodo.24662756](https://zenodo.org/records/24662756)
+Related Dandiset: [DANDI:002101](https://dandiarchive.org/dandiset/002101/)
 
 ## Contents
 
